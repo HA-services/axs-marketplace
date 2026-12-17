@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================================================================ shared pieces -->
+
+    <template id="stars" name="Marketplace: rating stars">
+        <span class="o_axm_stars" t-att-title="'%.1f / 5' % (rating or 0)">
+            <t t-foreach="range(1, 6)" t-as="n">
+                <t t-if="(rating or 0) &gt;= n - 0.25"><i class="oi oi-filled" data-icon="star" aria-hidden="true"/></t>
+                <t t-elif="(rating or 0) &gt;= n - 0.75"><i class="oi" data-icon="star_half" aria-hidden="true"/></t>
+                <t t-else=""><i class="oi" data-icon="star" aria-hidden="true"/></t>
+            </t>
+        </span>
+    </template>
+
+    <template id="alerts" name="Marketplace: messages">
+        <div t-if="message" class="alert alert-success o_axm_message" role="status" t-out="message"/>
+        <div t-if="error" class="alert alert-danger o_axm_error" role="alert" t-out="error"/>
+    </template>
+
+    <template id="seller_nav" name="Marketplace: seller navigation">
+        <div class="o_axm_seller_head d-flex flex-wrap align-items-center gap-3 mb-3">
+            <img t-att-src="'/seller/%s/logo' % seller.axm_shop_slug if seller.axm_seller_state == 'approved' and seller.axm_shop_published else '/web/static/img/placeholder.png'" class="o_axm_logo_sm rounded" alt=""/>
+            <div class="flex-grow-1">
+                <h1 class="h3 mb-0" t-out="seller.axm_shop_name or seller.name"/>
+                <div class="text-muted small">Seller dashboard</div>
+            </div>
+            <a t-if="seller.axm_seller_state == 'approved' and seller.axm_shop_published" t-att-href="'/seller/%s' % seller.axm_shop_slug" class="btn btn-outline-primary btn-sm">View my shop</a>
+        </div>
+        <ul t-if="seller.axm_seller_state == 'approved'" class="nav nav-tabs o_axm_tabs mb-4">
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'dashboard' else ''}" href="/my/marketplace">Overview</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'products' else ''}" href="/my/marketplace/products">Products</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'orders' else ''}" href="/my/marketplace/orders">Orders</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'stock' else ''}" href="/my/marketplace/stock">Stock</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'payments' else ''}" href="/my/marketplace/payments">Payments</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'upload' else ''}" href="/my/marketplace/upload">Bulk Upload</a></li>
+            <li class="nav-item"><a t-attf-class="nav-link #{'active' if page_name == 'profile' else ''}" href="/my/marketplace/profile">Shop Profile</a></li>
+        </ul>
+        <t t-call="axs_marketplace.alerts"/>
+    </template>
+
+    <template id="state_badge" name="Marketplace: status badge">
+        <span t-attf-class="badge rounded-pill o_axm_badge o_axm_badge_#{state}" t-out="label"/>
+    </template>
+
+    <!-- ================================================================ sellers list -->
+
+    <template id="sellers_page" name="Marketplace: sellers">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_axm_page">
+                <section class="o_axm_hero">
+                    <div class="container py-5">
+                        <h1 class="display-5 fw-bold">Our sellers</h1>
+                        <p class="lead mb-4">Independent shops selling on our marketplace.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <form action="/sellers" method="get" class="d-flex gap-2 o_axm_search" role="search">
+                                <input type="search" name="search" class="form-control" placeholder="Search a shop" t-att-value="search"/>
+                                <button type="submit" class="btn btn-light">Search</button>
+                            </form>
+                            <a href="/seller/signup" class="btn btn-outline-light">Sell with us</a>
+                        </div>
+                    </div>
+                </section>
+                <div class="container py-5">
+                    <p t-if="not sellers" class="text-center text-muted py-5">No seller found.</p>
+                    <div class="row g-4">
+                        <div t-foreach="sellers" t-as="shop" class="col-12 col-sm-6 col-lg-4">
+                            <a t-att-href="'/seller/%s' % shop.axm_shop_slug" class="card h-100 text-decoration-none o_axm_seller_card">
+                                <div class="o_axm_card_banner" t-att-style="'background-image: url(/seller/%s/banner)' % shop.axm_shop_slug if shop.axm_shop_banner else None"/>
+                                <div class="card-body">
+                                    <img t-att-src="'/seller/%s/logo' % shop.axm_shop_slug" class="o_axm_logo rounded-circle" alt=""/>
+                                    <h2 class="h5 mt-2 mb-1 text-body" t-out="shop.axm_shop_name or shop.name"/>
+                                    <p class="text-muted small mb-2" t-out="shop.axm_shop_tagline or ''"/>
+                                    <div class="d-flex align-items-center gap-2 small text-body">
+                                        <t t-call="axs_marketplace.stars" rating="shop.axm_rating"/>
+                                        <span class="text-muted">(<t t-out="shop.axm_review_count"/>)</span>
+                                        <span class="ms-auto text-muted"><t t-out="shop.axm_product_count"/> products</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center mt-4"><t t-call="website.pager"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ shop and profile page -->
+
+    <template id="seller_page" name="Marketplace: seller shop">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="shop.axm_shop_name or shop.name"/>
+            <div id="wrap" class="o_axm_page">
+                <section class="o_axm_shop_banner" t-att-style="'background-image: url(/seller/%s/banner)' % shop.axm_shop_slug if shop.axm_shop_banner else None"/>
+                <div class="container">
+                    <div class="o_axm_shop_head d-flex flex-wrap align-items-end gap-3">
+                        <img t-att-src="'/seller/%s/logo' % shop.axm_shop_slug" class="o_axm_logo_lg rounded-circle" alt=""/>
+                        <div class="flex-grow-1 pb-2">
+                            <h1 class="h2 mb-1" t-out="shop.axm_shop_name or shop.name"/>
+                            <div class="text-muted" t-if="shop.axm_shop_tagline" t-out="shop.axm_shop_tagline"/>
+                            <div class="d-flex flex-wrap align-items-center gap-3 mt-2 small">
+                                <span><t t-call="axs_marketplace.stars" rating="shop.axm_rating"/>
+                                    <t t-out="shop.axm_rating"/> (<t t-out="shop.axm_review_count"/> reviews)</span>
+                                <span t-if="shop.axm_seller_since" class="text-muted">Selling since <t t-out="shop.axm_seller_since.year"/></span>
+                                <span t-if="shop.city or shop.country_id" class="text-muted"><t t-out="', '.join(x for x in [shop.city, shop.country_id.name] if x)"/></span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 pb-2 o_axm_social">
+                            <a t-foreach="shop._axm_social_links()" t-as="link" t-att-href="link[1]" target="_blank" rel="noopener nofollow" class="btn btn-sm btn-outline-secondary" t-out="link[0]"/>
+                        </div>
+                    </div>
+                    <div class="row g-4 py-4">
+                        <div class="col-lg-9">
+                            <t t-call="axs_marketplace.alerts"/>
+                            <h2 class="h4 mb-3">Products <span class="text-muted fs-6">(<t t-out="total"/>)</span></h2>
+                            <p t-if="not products" class="text-muted">This seller has no product on sale yet.</p>
+                            <div class="row g-3">
+                                <div t-foreach="products" t-as="item" class="col-6 col-md-4">
+                                    <a t-att-href="item.website_url" class="card h-100 text-decoration-none o_axm_product_card">
+                                        <img t-att-src="'/web/image/product.template/%s/image_512' % item.id" class="card-img-top" t-att-alt="item.name"/>
+                                        <div class="card-body">
+                                            <div class="text-body fw-semibold text-truncate" t-out="item.name"/>
+                                            <div class="text-primary" t-out="item.list_price" t-options="{'widget': 'monetary', 'display_currency': item.currency_id}"/>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-center mt-4"><t t-call="website.pager"/></div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card o_axm_about">
+                                <div class="card-body">
+                                    <h2 class="h6 text-uppercase text-muted">About the shop</h2>
+                                    <p class="mb-0 o_axm_pre" t-out="shop.axm_shop_description or 'No description yet.'"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section id="reviews" class="pb-5">
+                        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                            <h2 class="h4 mb-0">Reviews</h2>
+                            <span class="text-muted" t-if="reviews"><t t-out="recommend"/> of <t t-out="len(reviews)"/> customers recommend this seller</span>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-lg-7">
+                                <p t-if="not reviews" class="text-muted">No review yet.</p>
+                                <div t-foreach="reviews" t-as="review" class="o_axm_review border-bottom py-3" t-att-id="'review-%s' % review.id">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <t t-call="axs_marketplace.stars" rating="review.rating"/>
+                                        <strong t-out="review.title"/>
+                                    </div>
+                                    <div class="small text-muted mb-2"><t t-out="review.author_id.name"/>, <t t-out="review.create_date.date()"/></div>
+                                    <p class="mb-2 o_axm_pre" t-out="review.body"/>
+                                    <div class="d-flex align-items-center gap-2 small">
+                                        <span class="text-muted">Helpful?</span>
+                                        <form t-if="not request.env.user._is_public()" t-att-action="'/seller/review/%s/vote' % review.id" method="post" class="d-inline">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="hidden" name="helpful" value="1"/>
+                                            <button type="submit" t-attf-class="btn btn-sm #{'btn-success' if votes.get(review.id) is True else 'btn-outline-secondary'} o_axm_vote_yes">Yes (<t t-out="review.helpful_count"/>)</button>
+                                        </form>
+                                        <form t-if="not request.env.user._is_public()" t-att-action="'/seller/review/%s/vote' % review.id" method="post" class="d-inline">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <input type="hidden" name="helpful" value="0"/>
+                                            <button type="submit" t-attf-class="btn btn-sm #{'btn-danger' if votes.get(review.id) is False else 'btn-outline-secondary'} o_axm_vote_no">No (<t t-out="review.unhelpful_count"/>)</button>
+                                        </form>
+                                        <span t-if="request.env.user._is_public()" class="text-muted"><t t-out="review.helpful_count"/> yes, <t t-out="review.unhelpful_count"/> no</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h3 class="h6">Write a review</h3>
+                                        <p t-if="request.env.user._is_public()" class="text-muted small mb-0"><a t-att-href="'/web/login?redirect=/seller/' + shop.axm_shop_slug + '%23reviews'">Sign in</a> to review this seller.</p>
+                                        <p t-elif="not can_review" class="text-muted small mb-0">You have already reviewed this seller.</p>
+                                        <form t-else="" t-att-action="'/seller/%s/review' % shop.axm_shop_slug" method="post" class="o_axm_review_form">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <label class="form-label" for="axm_rating">Rating</label>
+                                            <select id="axm_rating" name="rating" class="form-select mb-2">
+                                                <option value="5">5, excellent</option>
+                                                <option value="4">4, good</option>
+                                                <option value="3">3, average</option>
+                                                <option value="2">2, poor</option>
+                                                <option value="1">1, very poor</option>
+                                            </select>
+                                            <label class="form-label" for="axm_title">Title</label>
+                                            <input id="axm_title" name="title" class="form-control mb-2" maxlength="120" required="required"/>
+                                            <label class="form-label" for="axm_body">Your review</label>
+                                            <textarea id="axm_body" name="body" class="form-control mb-2" rows="4" maxlength="3000" required="required"/>
+                                            <div class="form-check mb-3">
+                                                <input class="form-check-input" type="checkbox" name="recommend" id="axm_recommend" checked="checked"/>
+                                                <label class="form-check-label" for="axm_recommend">I recommend this seller</label>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Publish the review</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ sign-up -->
+
+    <template id="signup_page" name="Marketplace: seller sign-up">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_axm_page">
+                <div class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-7">
+                            <h1 class="h2">Sell on our marketplace</h1>
+                            <p class="text-muted">Open your shop, add your products and we take care of the rest. Every new shop is reviewed by our team.</p>
+                            <div t-if="internal" class="alert alert-info">You are signed in as an employee. Sellers have their own account: sign out to create one, or ask an administrator to create the seller in the backend.</div>
+                            <t t-else="">
+                                <div t-if="error" class="alert alert-danger o_axm_error" role="alert" t-out="error"/>
+                                <form action="/seller/signup" method="post" class="card card-body o_axm_signup">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <t t-if="public">
+                                        <div class="row g-3 mb-2">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="axm_name">Your name</label>
+                                                <input id="axm_name" name="name" class="form-control" required="required" t-att-value="values.get('name')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="axm_email">Email</label>
+                                                <input id="axm_email" type="email" name="email" class="form-control" required="required" autocomplete="username" t-att-value="values.get('email')"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="axm_password">Password</label>
+                                                <input id="axm_password" type="password" name="password" class="form-control" minlength="8" required="required" autocomplete="new-password"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="axm_confirm">Confirm the password</label>
+                                                <input id="axm_confirm" type="password" name="confirm_password" class="form-control" minlength="8" required="required" autocomplete="new-password"/>
+                                            </div>
+                                        </div>
+                                        <p class="small text-muted">Already have an account? <a href="/web/login?redirect=/seller/signup">Sign in</a> and come back to this page.</p>
+                                    </t>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="axm_shop_name">Shop name</label>
+                                            <input id="axm_shop_name" name="shop_name" class="form-control" required="required" maxlength="100" t-att-value="values.get('shop_name')"/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="axm_phone">Phone</label>
+                                            <input id="axm_phone" name="phone" class="form-control" maxlength="40" t-att-value="values.get('phone')"/>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="axm_description">About your shop</label>
+                                            <textarea id="axm_description" name="description" class="form-control" rows="4" maxlength="3000" t-out="values.get('description') or ''"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-check my-3">
+                                        <input class="form-check-input" type="checkbox" name="terms" id="axm_terms" required="required"/>
+                                        <label class="form-check-label" for="axm_terms">I accept the terms of the marketplace</label>
+                                    </div>
+                                    <div><button type="submit" class="btn btn-primary btn-lg">Open my shop</button></div>
+                                </form>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="signup_done" name="Marketplace: seller sign-up done">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_axm_page">
+                <div class="container py-5 text-center">
+                    <h1 class="h2 o_axm_signup_done">Your seller account is created</h1>
+                    <p t-if="approved" class="lead">Your shop is approved. Sign in to add your first products.</p>
+                    <p t-else="" class="lead">Our team reviews your shop and replies by email. You can already sign in to complete your profile.</p>
+                    <a t-att-href="'/web/login?redirect=/my/marketplace&amp;login=%s' % email" class="btn btn-primary">Sign in</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ seller dashboard -->
+
+    <template id="portal_frame" name="Marketplace: seller page frame">
+        <t t-call="website.layout">
+            <div id="wrap" class="o_axm_page o_axm_portal">
+                <div class="container py-4">
+                    <t t-call="axs_marketplace.seller_nav"/>
+                    <t t-out="0"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_dashboard" name="Marketplace: seller overview">
+        <t t-call="axs_marketplace.portal_frame">
+            <t t-set="cur" t-value="res_company.currency_id"/>
+            <div t-if="seller.axm_seller_state in ('new', 'pending')" class="alert alert-info o_axm_pending">
+                <strong>Your shop is waiting for approval.</strong> We will email you as soon as it is reviewed. Meanwhile, complete your <a href="/my/marketplace/profile">shop profile</a>.
+            </div>
+            <div t-elif="seller.axm_seller_state == 'denied'" class="alert alert-warning o_axm_denied">
+                <strong>Your seller request was not approved.</strong>
+                <span t-if="seller.axm_deny_reason_id">Reason: <t t-out="seller.axm_deny_reason_id.name"/>.</span>
+                <div t-if="seller.axm_deny_note" t-out="seller.axm_deny_note"/>
+            </div>
+            <t t-if="seller.axm_seller_state == 'approved'">
+                <div class="row g-3 mb-4 o_axm_cards">
+                    <div class="col-6 col-lg-3"><a href="/my/marketplace/orders?state=new" class="card card-body h-100 text-decoration-none o_axm_card">
+                        <span class="o_axm_card_value" t-out="counts['to_process']"/><span class="text-muted">Orders to process</span></a></div>
+                    <div class="col-6 col-lg-3"><a href="/my/marketplace/products?state=approved" class="card card-body h-100 text-decoration-none o_axm_card">
+                        <span class="o_axm_card_value" t-out="counts['approved']"/><span class="text-muted">Products on sale (<t t-out="counts['pending']"/> waiting)</span></a></div>
+                    <div class="col-6 col-lg-3"><a href="/my/marketplace/payments" class="card card-body h-100 text-decoration-none o_axm_card">
+                        <span class="o_axm_card_value" t-out="balance['available']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><span class="text-muted">Available balance</span></a></div>
+                    <div class="col-6 col-lg-3"><a href="/my/marketplace/payments" class="card card-body h-100 text-decoration-none o_axm_card">
+                        <span class="o_axm_card_value" t-out="balance['sales']" t-options="{'widget': 'monetary', 'display_currency': cur}"/><span class="text-muted">Total sales</span></a></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h2 class="h5 mb-0">Latest orders</h2>
+                            <a href="/my/marketplace/orders" class="small">All orders</a>
+                        </div>
+                        <t t-call="axs_marketplace.order_table"/>
+                    </div>
+                    <div class="col-lg-4">
+                        <h2 class="h5">Low stock</h2>
+                        <p t-if="not low_stock" class="text-muted small">No product is running low.</p>
+                        <ul class="list-group">
+                            <li t-foreach="low_stock" t-as="item" class="list-group-item d-flex justify-content-between align-items-center">
+                                <a t-att-href="'/my/marketplace/product/%s' % item.id" t-out="item.name"/>
+                                <span class="badge bg-warning text-dark" t-out="item.qty_available"/>
+                            </li>
+                        </ul>
+                        <div class="d-grid gap-2 mt-3">
+                            <a href="/my/marketplace/product/new" class="btn btn-primary">Add a product</a>
+                            <a href="/my/marketplace/stock" class="btn btn-outline-primary">Request stock</a>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="order_table" name="Marketplace: seller orders table">
+        <p t-if="not orders" class="text-muted">No order yet.</p>
+        <div t-else="" class="table-responsive">
+            <table class="table table-hover align-middle o_axm_table">
+                <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th class="text-end">Total</th><th class="text-end">Your earnings</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="orders" t-as="order">
+                        <td><a t-att-href="'/my/marketplace/order/%s' % order.id" t-out="order.name"/></td>
+                        <td t-out="order.date_order and order.date_order.date()"/>
+                        <td t-out="order.partner_id.name"/>
+                        <td class="text-end" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                        <td class="text-end" t-out="order.seller_amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                        <td><t t-call="axs_marketplace.state_badge" state="order.state" label="dict(order._fields['state'].selection)[order.state]"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <template id="portal_products" name="Marketplace: seller products">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+                <div class="btn-group btn-group-sm" role="group">
+                    <a t-attf-class="btn #{'btn-primary' if not state else 'btn-outline-primary'}" href="/my/marketplace/products">All</a>
+                    <a t-attf-class="btn #{'btn-primary' if state == 'draft' else 'btn-outline-primary'}" href="/my/marketplace/products?state=draft">Draft</a>
+                    <a t-attf-class="btn #{'btn-primary' if state == 'pending' else 'btn-outline-primary'}" href="/my/marketplace/products?state=pending">Waiting</a>
+                    <a t-attf-class="btn #{'btn-primary' if state == 'approved' else 'btn-outline-primary'}" href="/my/marketplace/products?state=approved">On sale</a>
+                    <a t-attf-class="btn #{'btn-primary' if state == 'rejected' else 'btn-outline-primary'}" href="/my/marketplace/products?state=rejected">Rejected</a>
+                </div>
+                <a href="/my/marketplace/product/new" class="btn btn-primary o_axm_new_product">Add a product</a>
+            </div>
+            <div t-if="not products" class="text-center text-muted py-5 o_axm_empty">
+                <p>No product here yet.</p>
+                <a href="/my/marketplace/product/new">Add your first product</a> or use the <a href="/my/marketplace/upload">bulk upload</a>.
+            </div>
+            <div t-else="" class="table-responsive">
+                <table class="table table-hover align-middle o_axm_table">
+                    <thead><tr><th/><th>Product</th><th>Reference</th><th class="text-end">Price</th><th class="text-end">In stock</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="products" t-as="item" t-attf-class="#{'text-muted' if not item.active else ''}">
+                            <td style="width: 56px"><img t-att-src="'/my/marketplace/product/%s/image' % item.id" class="rounded o_axm_thumb" alt=""/></td>
+                            <td><a t-att-href="'/my/marketplace/product/%s' % item.id" t-out="item.name"/><span t-if="not item.active" class="badge bg-secondary ms-2">Archived</span></td>
+                            <td t-out="item.default_code or ''"/>
+                            <td class="text-end" t-out="item.list_price" t-options="{'widget': 'monetary', 'display_currency': item.currency_id}"/>
+                            <td class="text-end" t-out="item.qty_available if item._axm_is_storable() else ''"/>
+                            <td><t t-call="axs_marketplace.state_badge" state="item.axm_state" label="dict(item._fields['axm_state'].selection)[item.axm_state]"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-center"><t t-call="website.pager"/></div>
+        </t>
+    </template>
+
+    <template id="portal_product_form" name="Marketplace: seller product">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <a href="/my/marketplace/products" class="btn btn-link px-0">Products</a>
+                <span class="text-muted">/</span>
+                <h2 class="h5 mb-0" t-out="product.name if product else 'New product'"/>
+                <t t-if="product"><t t-call="axs_marketplace.state_badge" state="product.axm_state" label="dict(product._fields['axm_state'].selection)[product.axm_state]"/></t>
+            </div>
+            <div t-if="product and product.axm_state == 'rejected'" class="alert alert-warning">
+                <strong>Not approved.</strong> <t t-if="product.axm_reject_reason_id" t-out="product.axm_reject_reason_id.name"/>
+                <div t-if="product.axm_reject_note" t-out="product.axm_reject_note"/>
+                <div>Change the product and send it again.</div>
+            </div>
+            <div t-if="product and product.axm_state == 'approved'" class="alert alert-info small">This product is on sale. Saving changes sends it back for approval.</div>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <form t-att-action="'/my/marketplace/product/%s' % product.id if product else '/my/marketplace/product/new'" method="post" enctype="multipart/form-data" class="card card-body o_axm_product_form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label" for="axm_p_name">Name</label>
+                                <input id="axm_p_name" name="name" class="form-control" required="required" maxlength="200" t-att-value="post.get('name') or (product.name if product else '')"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="axm_p_price">Price</label>
+                                <input id="axm_p_price" name="price" type="number" min="0" step="0.01" class="form-control" required="required" t-att-value="post.get('price') or (product.list_price if product else '')"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="axm_p_ref">Reference</label>
+                                <input id="axm_p_ref" name="reference" class="form-control" maxlength="60" t-att-value="post.get('reference') or (product.default_code or '' if product else '')"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="axm_p_category">Website category</label>
+                                <select id="axm_p_category" name="category" class="form-select">
+                                    <option value="">None</option>
+                                    <option t-foreach="categories" t-as="category" t-att-value="category.id" t-att-selected="product and category in product.public_categ_ids" t-out="category.display_name"/>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="axm_p_desc">Description</label>
+                                <textarea id="axm_p_desc" name="description" class="form-control" rows="5" maxlength="5000" t-out="post.get('description') or (product.description_sale or '' if product else '')"/>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" for="axm_p_image">Image</label>
+                                <input id="axm_p_image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control"/>
+                                <div class="form-text">PNG, JPEG, WebP or GIF, 5 MB at most.</div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary o_axm_save">Save</button>
+                            <button t-if="not product or product.axm_state in ('draft', 'rejected')" type="submit" name="submit" value="1" class="btn btn-success o_axm_save_submit">Save and send for approval</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-4" t-if="product">
+                    <div class="card mb-3">
+                        <img t-att-src="'/my/marketplace/product/%s/image' % product.id" class="card-img-top" alt=""/>
+                        <div class="card-body small">
+                            <div t-if="product._axm_is_storable()">In stock: <strong t-out="product.qty_available"/></div>
+                            <a t-if="product.axm_state == 'approved' and product.is_published" t-att-href="product.website_url" target="_blank">See it on the shop</a>
+                        </div>
+                    </div>
+                    <form t-if="product.axm_state in ('pending', 'approved')" t-att-action="'/my/marketplace/product/%s/stock' % product.id" method="post" class="card card-body mb-3 o_axm_stock_form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <h3 class="h6">Request stock</h3>
+                        <input name="quantity" type="number" min="1" step="1" class="form-control mb-2" placeholder="Quantity" required="required"/>
+                        <button type="submit" class="btn btn-outline-primary btn-sm">Send the request</button>
+                        <ul t-if="requests" class="list-unstyled small mt-3 mb-0">
+                            <li t-foreach="requests" t-as="stock"><t t-out="stock.name"/>: <t t-out="stock.quantity"/>, <t t-out="dict(stock._fields['state'].selection)[stock.state]"/></li>
+                        </ul>
+                    </form>
+                    <form t-if="product.axm_state in ('draft', 'rejected')" t-att-action="'/my/marketplace/product/%s/submit' % product.id" method="post" class="mb-2">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-success w-100 o_axm_submit">Send for approval</button>
+                    </form>
+                    <form t-att-action="'/my/marketplace/product/%s/archive' % product.id" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-outline-secondary w-100" t-out="'Archive' if product.active else 'Restore'"/>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_orders" name="Marketplace: seller orders">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="btn-group btn-group-sm mb-3 flex-wrap" role="group">
+                <a t-attf-class="btn #{'btn-primary' if not state else 'btn-outline-primary'}" href="/my/marketplace/orders">All</a>
+                <t t-foreach="states" t-as="item">
+                    <a t-attf-class="btn #{'btn-primary' if state == item[0] else 'btn-outline-primary'}" t-att-href="'/my/marketplace/orders?state=%s' % item[0]" t-out="item[1]"/>
+                </t>
+            </div>
+            <t t-call="axs_marketplace.order_table"/>
+            <div class="d-flex justify-content-center"><t t-call="website.pager"/></div>
+        </t>
+    </template>
+
+    <template id="portal_order" name="Marketplace: seller order">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <a href="/my/marketplace/orders" class="btn btn-link px-0">Orders</a>
+                <span class="text-muted">/</span>
+                <h2 class="h5 mb-0" t-out="order.name"/>
+                <t t-call="axs_marketplace.state_badge" state="order.state" label="dict(order._fields['state'].selection)[order.state]"/>
+                <a t-att-href="'/my/marketplace/order/%s/pdf' % order.id" class="btn btn-sm btn-outline-secondary ms-auto o_axm_pdf">Download PDF</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="table-responsive">
+                        <table class="table align-middle o_axm_table">
+                            <thead><tr><th>Product</th><th class="text-end">Quantity</th><th class="text-end">Unit price</th><th class="text-end">Amount</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="order.line_ids" t-as="line">
+                                    <td t-out="line.product_id.display_name"/>
+                                    <td class="text-end" t-out="line.product_uom_qty"/>
+                                    <td class="text-end" t-out="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                    <td class="text-end" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr><td colspan="3" class="text-end">Total</td><td class="text-end fw-bold" t-out="order.amount_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></tr>
+                                <tr><td colspan="3" class="text-end text-muted">Commission (<t t-out="order.commission_rate"/>%)</td><td class="text-end text-muted" t-out="order.commission_amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></tr>
+                                <tr><td colspan="3" class="text-end">Your earnings</td><td class="text-end fw-bold o_axm_earnings" t-out="order.seller_amount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card card-body mb-3">
+                        <h3 class="h6">Deliver to</h3>
+                        <div t-field="order.sudo().partner_shipping_id" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone'], 'no_marker': True}"/>
+                        <div class="small text-muted mt-2">Ordered on <t t-out="order.date_order and order.date_order.date()"/>, customer order <t t-out="order.order_id.name"/></div>
+                        <div t-if="order.tracking_ref" class="small mt-2">Tracking: <strong t-out="order.tracking_ref"/></div>
+                    </div>
+                    <form t-if="order.state == 'new'" t-att-action="'/my/marketplace/order/%s/accept' % order.id" method="post" class="mb-2">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-primary w-100 o_axm_accept">Accept the order</button>
+                    </form>
+                    <form t-if="order.state in ('new', 'approved')" t-att-action="'/my/marketplace/order/%s/ship' % order.id" method="post" class="card card-body mb-2 o_axm_ship">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <label class="form-label small" for="axm_tracking">Tracking reference (optional)</label>
+                        <input id="axm_tracking" name="tracking_ref" class="form-control mb-2" maxlength="100"/>
+                        <button type="submit" class="btn btn-outline-primary">Mark as shipped</button>
+                    </form>
+                    <form t-if="order.state == 'shipped'" t-att-action="'/my/marketplace/order/%s/done' % order.id" method="post" class="mb-2">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-success w-100 o_axm_done">Mark as delivered</button>
+                    </form>
+                    <form t-if="order.state in ('new', 'approved')" t-att-action="'/my/marketplace/order/%s/cancel' % order.id" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-outline-danger w-100 o_axm_cancel">Cancel the order</button>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_stock" name="Marketplace: seller stock requests">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <form action="/my/marketplace/stock" method="post" class="card card-body o_axm_stock_request">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <h2 class="h6">Request stock</h2>
+                        <p class="small text-muted">The marketplace team adds the quantity to the warehouse once the goods are received.</p>
+                        <label class="form-label" for="axm_s_product">Product</label>
+                        <select id="axm_s_product" name="product_id" class="form-select mb-2" required="required">
+                            <option t-foreach="products" t-as="item" t-att-value="item.id" t-out="item.name"/>
+                        </select>
+                        <label class="form-label" for="axm_s_qty">Quantity</label>
+                        <input id="axm_s_qty" name="quantity" type="number" min="1" step="1" class="form-control mb-2" required="required"/>
+                        <label class="form-label" for="axm_s_note">Note</label>
+                        <textarea id="axm_s_note" name="note" class="form-control mb-3" rows="2" maxlength="500"/>
+                        <button type="submit" class="btn btn-primary" t-att-disabled="not products">Send the request</button>
+                    </form>
+                </div>
+                <div class="col-lg-8">
+                    <p t-if="not requests" class="text-muted">No stock request yet.</p>
+                    <div t-else="" class="table-responsive">
+                        <table class="table align-middle o_axm_table">
+                            <thead><tr><th>Request</th><th>Date</th><th>Product</th><th class="text-end">Quantity</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="requests" t-as="stock">
+                                    <td t-out="stock.name"/>
+                                    <td t-out="stock.create_date.date()"/>
+                                    <td t-out="stock.product_tmpl_id.name"/>
+                                    <td class="text-end" t-out="stock.quantity"/>
+                                    <td><t t-call="axs_marketplace.state_badge" state="stock.state" label="dict(stock._fields['state'].selection)[stock.state]"/>
+                                        <div t-if="stock.reject_reason_id" class="small text-muted" t-out="stock.reject_reason_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-center"><t t-call="website.pager"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_payments" name="Marketplace: seller payments">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="row g-3 mb-4 o_axm_cards">
+                <div class="col-6 col-lg-3"><div class="card card-body h-100 o_axm_card"><span class="o_axm_card_value o_axm_available" t-out="balance['available']" t-options="{'widget': 'monetary', 'display_currency': currency}"/><span class="text-muted">Available</span></div></div>
+                <div class="col-6 col-lg-3"><div class="card card-body h-100 o_axm_card"><span class="o_axm_card_value" t-out="balance['waiting']" t-options="{'widget': 'monetary', 'display_currency': currency}"/><span class="text-muted">In the <t t-out="hold_days"/>-day waiting period</span></div></div>
+                <div class="col-6 col-lg-3"><div class="card card-body h-100 o_axm_card"><span class="o_axm_card_value" t-out="balance['engaged']" t-options="{'widget': 'monetary', 'display_currency': currency}"/><span class="text-muted">Requested</span></div></div>
+                <div class="col-6 col-lg-3"><div class="card card-body h-100 o_axm_card"><span class="o_axm_card_value" t-out="balance['paid']" t-options="{'widget': 'monetary', 'display_currency': currency}"/><span class="text-muted">Paid</span></div></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <form action="/my/marketplace/payments" method="post" class="card card-body o_axm_payment_request">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <h2 class="h6">Request a payment</h2>
+                        <p class="small text-muted">At least <t t-out="minimum" t-options="{'widget': 'monetary', 'display_currency': currency}"/>, up to your available balance.</p>
+                        <input name="amount" type="number" min="0.01" step="0.01" class="form-control mb-2" placeholder="Amount" required="required" t-att-value="balance['available'] if balance['available'] &gt; 0 else None"/>
+                        <textarea name="note" class="form-control mb-3" rows="2" maxlength="500" placeholder="Note (optional)"/>
+                        <button type="submit" class="btn btn-primary" t-att-disabled="balance['available'] &lt; minimum">Request the payment</button>
+                    </form>
+                </div>
+                <div class="col-lg-8">
+                    <p t-if="not payments" class="text-muted">No payment yet.</p>
+                    <div t-else="" class="table-responsive">
+                        <table class="table align-middle o_axm_table">
+                            <thead><tr><th>Payment</th><th>Requested</th><th class="text-end">Amount</th><th>Paid on</th><th>Reference</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="payments" t-as="payment">
+                                    <td t-out="payment.name"/>
+                                    <td t-out="payment.request_date"/>
+                                    <td class="text-end" t-out="payment.amount" t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"/>
+                                    <td t-out="payment.payment_date or ''"/>
+                                    <td t-out="payment.payment_ref or ''"/>
+                                    <td><t t-call="axs_marketplace.state_badge" state="payment.state" label="dict(payment._fields['state'].selection)[payment.state]"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-center"><t t-call="website.pager"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_profile" name="Marketplace: seller profile">
+        <t t-call="axs_marketplace.portal_frame">
+            <form action="/my/marketplace/profile" method="post" enctype="multipart/form-data" class="card card-body o_axm_profile">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_name">Shop name</label>
+                        <input id="axm_f_name" name="axm_shop_name" class="form-control" maxlength="100" required="required" t-att-value="seller.axm_shop_name"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_slug">Shop address</label>
+                        <div class="input-group">
+                            <span class="input-group-text">/seller/</span>
+                            <input id="axm_f_slug" name="axm_shop_slug" class="form-control" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" t-att-value="seller.axm_shop_slug"/>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="axm_f_tagline">Tagline</label>
+                        <input id="axm_f_tagline" name="axm_shop_tagline" class="form-control" maxlength="200" t-att-value="seller.axm_shop_tagline"/>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="axm_f_desc">About the shop</label>
+                        <textarea id="axm_f_desc" name="axm_shop_description" class="form-control" rows="5" maxlength="3000" t-out="seller.axm_shop_description or ''"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_logo">Logo</label>
+                        <input id="axm_f_logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_banner">Banner (wide image)</label>
+                        <input id="axm_f_banner" name="banner" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_phone">Phone</label>
+                        <input id="axm_f_phone" name="phone" class="form-control" maxlength="40" t-att-value="seller.phone"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="axm_f_web">Website</label>
+                        <input id="axm_f_web" name="website" class="form-control" maxlength="200" t-att-value="seller.website"/>
+                    </div>
+                    <div class="col-md-6"><label class="form-label" for="axm_f_fb">Facebook</label><input id="axm_f_fb" name="axm_facebook" class="form-control" maxlength="200" t-att-value="seller.axm_facebook"/></div>
+                    <div class="col-md-6"><label class="form-label" for="axm_f_ig">Instagram</label><input id="axm_f_ig" name="axm_instagram" class="form-control" maxlength="200" t-att-value="seller.axm_instagram"/></div>
+                    <div class="col-md-4"><label class="form-label" for="axm_f_li">LinkedIn</label><input id="axm_f_li" name="axm_linkedin" class="form-control" maxlength="200" t-att-value="seller.axm_linkedin"/></div>
+                    <div class="col-md-4"><label class="form-label" for="axm_f_x">X</label><input id="axm_f_x" name="axm_x" class="form-control" maxlength="200" t-att-value="seller.axm_x"/></div>
+                    <div class="col-md-4"><label class="form-label" for="axm_f_yt">YouTube</label><input id="axm_f_yt" name="axm_youtube" class="form-control" maxlength="200" t-att-value="seller.axm_youtube"/></div>
+                </div>
+                <div class="mt-4"><button type="submit" class="btn btn-primary o_axm_save_profile">Save the profile</button></div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_upload" name="Marketplace: seller bulk upload">
+        <t t-call="axs_marketplace.portal_frame">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <form action="/my/marketplace/upload" method="post" enctype="multipart/form-data" class="card card-body o_axm_upload">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <h2 class="h6">Upload a file</h2>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="upload_type" id="axm_u_product" value="product" checked="checked"/>
+                            <label class="form-check-label" for="axm_u_product">Products (CSV, or ZIP with a CSV and images)</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="upload_type" id="axm_u_stock" value="stock"/>
+                            <label class="form-check-label" for="axm_u_stock">Stock quantities (CSV)</label>
+                        </div>
+                        <input name="file" type="file" accept=".csv,.zip" class="form-control mb-3" required="required"/>
+                        <button type="submit" class="btn btn-primary">Upload</button>
+                        <div class="small text-muted mt-3">
+                            Sample files: <a href="/axs_marketplace/static/samples/products.csv" download="download">products.csv</a>,
+                            <a href="/axs_marketplace/static/samples/stock.csv" download="download">stock.csv</a>.
+                            Products columns: name, price, description, category, quantity, reference, image (file name in the ZIP).
+                            Stock columns: reference or name, quantity. Up to 1,000 rows per file.
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-7">
+                    <h2 class="h6">History</h2>
+                    <p t-if="not uploads" class="text-muted">No upload yet.</p>
+                    <div t-else="" class="table-responsive">
+                        <table class="table align-middle o_axm_table">
+                            <thead><tr><th>Date</th><th>File</th><th>Content</th><th class="text-end">Created</th><th class="text-end">Errors</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="uploads" t-as="upload">
+                                    <tr>
+                                        <td t-out="upload.create_date.date()"/>
+                                        <td t-out="upload.filename"/>
+                                        <td t-out="dict(upload._fields['upload_type'].selection)[upload.upload_type]"/>
+                                        <td class="text-end" t-out="upload.created_count"/>
+                                        <td class="text-end" t-out="upload.error_count"/>
+                                    </tr>
+                                    <tr t-if="upload.errors"><td colspan="5" class="small text-danger o_axm_pre" t-out="upload.errors"/></tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ shop and portal integration -->
+
+    <template id="product_sold_by" name="Marketplace: sold by" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='product_details']//t[@t-call='website_sale.product_price']" position="after">
+            <t t-set="axm_seller" t-value="product.sudo().axm_seller_id"/>
+            <div t-if="axm_seller and axm_seller.axm_seller_state == 'approved' and axm_seller.axm_shop_published" class="o_axm_sold_by d-flex align-items-center gap-2 my-2">
+                <img t-att-src="'/seller/%s/logo' % axm_seller.axm_shop_slug" class="rounded-circle" width="32" height="32" alt=""/>
+                <div class="small">
+                    <span class="text-muted">Sold by</span>
+                    <a t-att-href="'/seller/%s' % axm_seller.axm_shop_slug" class="fw-semibold" t-out="axm_seller.axm_shop_name or axm_seller.name"/>
+                    <span class="ms-1"><t t-call="axs_marketplace.stars" rating="axm_seller.axm_rating"/></span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_seller" name="Marketplace: seller entry" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_my_home')]" position="before">
+            <t t-set="axm_partner" t-value="request.env.user.partner_id.commercial_partner_id.sudo()"/>
+            <div class="alert alert-light border d-flex flex-wrap align-items-center gap-3 my-3 o_axm_portal_entry">
+                <div class="flex-grow-1">
+                    <strong t-if="axm_partner.axm_seller_state">Your shop: <t t-out="axm_partner.axm_shop_name or axm_partner.name"/></strong>
+                    <strong t-else="">Sell on our marketplace</strong>
+                    <div class="small text-muted" t-if="axm_partner.axm_seller_state">Products, orders, stock and payments in one place.</div>
+                    <div class="small text-muted" t-else="">Open your own shop and reach our customers.</div>
+                </div>
+                <a t-if="axm_partner.axm_seller_state" href="/my/marketplace" class="btn btn-primary">Seller dashboard</a>
+                <a t-else="" href="/seller/signup" class="btn btn-outline-primary">Become a seller</a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,22 @@
+id,name,model_id,group_id/id,operation,domain
+access_axm_reject_reason_user,axm.reject.reason user,axm.reject.reason,base.group_user,r,
+access_axm_reject_reason_manager,axm.reject.reason manager,axm.reject.reason,group_manager,crud,
+access_axm_sub_order_seller,axm.sub.order seller,axm.sub.order,group_seller,r,"[('seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_sub_order_officer,axm.sub.order officer,axm.sub.order,group_officer,crud,
+access_axm_stock_request_seller,axm.stock.request seller,axm.stock.request,group_seller,cru,"[('seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_stock_request_officer,axm.stock.request officer,axm.stock.request,group_officer,crud,
+access_axm_payment_seller,axm.payment seller,axm.payment,group_seller,r,"[('seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_payment_officer,axm.payment officer,axm.payment,group_officer,crud,
+access_axm_seller_review_seller,axm.seller.review seller,axm.seller.review,group_seller,r,"[('seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_seller_review_officer,axm.seller.review officer,axm.seller.review,group_officer,crud,
+access_axm_review_vote_officer,axm.review.vote officer,axm.review.vote,group_officer,crud,
+access_axm_upload_seller,axm.upload seller,axm.upload,group_seller,r,"[('seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_upload_officer,axm.upload officer,axm.upload,group_officer,crud,
+access_axm_reject_wizard_officer,axm.reject.wizard officer,axm.reject.wizard,group_officer,crud,
+access_axm_product_template_seller,product.template seller,product.template,group_seller,cru,"[('axm_seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_product_product_seller,product.product seller,product.product,group_seller,cru,"[('product_tmpl_id.axm_seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_sale_order_seller,sale.order seller,sale.order,group_seller,r,"[('axm_sub_order_ids.seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+access_axm_sale_order_line_seller,sale.order.line seller,sale.order.line,group_seller,r,"[('axm_sub_order_id.seller_id', '=', user.partner_id.commercial_partner_id.id)]"
+rule_axm_sub_order_company,Marketplace: seller orders of the allowed companies,axm.sub.order,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_axm_payment_company,Marketplace: seller payments of the allowed companies,axm.payment,,crud,"[('company_id', 'in', company_ids)]"
+rule_axm_stock_request_company,Marketplace: stock requests of the allowed companies,axm.stock.request,,crud,"[('company_id', 'in', company_ids)]"

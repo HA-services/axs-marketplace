@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form" model="ir.ui.view">
+        <field name="name">product.template.form.axm</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Marketplace" name="axm_marketplace">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <field name="axm_state" widget="statusbar" statusbar_visible="draft,pending,approved" readonly="1"/>
+                        <button name="action_axm_submit" type="object" string="Submit for Approval" class="btn-primary" invisible="not axm_seller_id or axm_state not in ('draft', 'rejected')"/>
+                        <button name="action_axm_approve" type="object" string="Approve" class="btn-primary" invisible="not axm_seller_id or axm_state == 'approved'" groups="axs_marketplace.group_officer"/>
+                        <button name="action_axm_open_reject" type="object" string="Reject" invisible="not axm_seller_id or axm_state == 'rejected'" groups="axs_marketplace.group_officer"/>
+                        <button name="action_axm_reset" type="object" string="Back to Draft" invisible="axm_state != 'rejected'"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="axm_seller_id" readonly="axm_state == 'approved'" options="{'no_create': True}"/>
+                        </group>
+                        <group invisible="axm_state != 'rejected'">
+                            <field name="axm_reject_reason_id" readonly="1"/>
+                            <field name="axm_reject_note" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_product_template_search" model="ir.ui.view">
+        <field name="name">product.template.search.axm</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="axm_seller_id"/>
+                <filter name="axm_pending" string="Pending Approval" domain="[('axm_state', '=', 'pending')]"/>
+                <filter name="axm_group_seller" string="Seller" context="{'group_by': 'axm_seller_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_axm_product_list" model="ir.ui.view">
+        <field name="name">product.template.list.axm</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="default_code" optional="show"/>
+                <field name="axm_seller_id"/>
+                <field name="list_price"/>
+                <field name="qty_available" optional="show"/>
+                <field name="create_date" optional="hide"/>
+                <field name="axm_state" widget="badge" decoration-success="axm_state == 'approved'" decoration-warning="axm_state == 'pending'" decoration-danger="axm_state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_products" model="ir.actions.act_window">
+        <field name="name">Marketplace Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="view_axm_product_list"/>
+        <field name="domain">[('axm_seller_id', '!=', False)]</field>
+        <field name="context">{'search_default_axm_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No seller product yet</p>
+            <p>Products added by sellers appear here for approval.</p>
+        </field>
+    </record>
+    <record id="action_my_products" model="ir.actions.act_window">
+        <field name="name">My Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="view_axm_product_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first product</p>
+            <p>Products are reviewed by the marketplace team before they appear on the website.</p>
+        </field>
+    </record>
+
+    <record id="view_sale_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.axm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_axm_open_sub_orders" type="object" icon="group" invisible="axm_sub_order_count == 0" groups="axs_marketplace.group_officer">
+                    <field name="axm_sub_order_count" widget="statinfo" string="Seller Orders"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
