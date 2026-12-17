@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_axm_reject_reason_user,axm.reject.reason user,model_axm_reject_reason,base.group_user,1,0,0,0
+access_axm_reject_reason_manager,axm.reject.reason manager,model_axm_reject_reason,group_manager,1,1,1,1
+access_axm_sub_order_seller,axm.sub.order seller,model_axm_sub_order,group_seller,1,0,0,0
+access_axm_sub_order_officer,axm.sub.order officer,model_axm_sub_order,group_officer,1,1,1,1
+access_axm_stock_request_seller,axm.stock.request seller,model_axm_stock_request,group_seller,1,1,1,0
+access_axm_stock_request_officer,axm.stock.request officer,model_axm_stock_request,group_officer,1,1,1,1
+access_axm_payment_seller,axm.payment seller,model_axm_payment,group_seller,1,0,0,0
+access_axm_payment_officer,axm.payment officer,model_axm_payment,group_officer,1,1,1,1
+access_axm_seller_review_seller,axm.seller.review seller,model_axm_seller_review,group_seller,1,0,0,0
+access_axm_seller_review_officer,axm.seller.review officer,model_axm_seller_review,group_officer,1,1,1,1
+access_axm_review_vote_officer,axm.review.vote officer,model_axm_review_vote,group_officer,1,1,1,1
+access_axm_upload_seller,axm.upload seller,model_axm_upload,group_seller,1,0,0,0
+access_axm_upload_officer,axm.upload officer,model_axm_upload,group_officer,1,1,1,1
+access_axm_reject_wizard_officer,axm.reject.wizard officer,model_axm_reject_wizard,group_officer,1,1,1,1
+access_axm_product_template_seller,product.template seller,product.model_product_template,group_seller,1,1,1,0
+access_axm_product_product_seller,product.product seller,product.model_product_product,group_seller,1,1,1,0
+access_axm_sale_order_seller,sale.order seller,sale.model_sale_order,group_seller,1,0,0,0
+access_axm_sale_order_line_seller,sale.order.line seller,sale.model_sale_order_line,group_seller,1,0,0,0

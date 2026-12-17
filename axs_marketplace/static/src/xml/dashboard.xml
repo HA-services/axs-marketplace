@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="axs_marketplace.Dashboard" owl="1">
+        <div class="o_action o_axm_dashboard" t-att-data-axm-dashboard="this.uid"/>
+    </t>
+</templates>

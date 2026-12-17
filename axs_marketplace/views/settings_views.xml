@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="Marketplace" string="Marketplace" data-key="axs_marketplace" groups="axs_marketplace.group_manager">
+                    <h2>Sellers</h2>
+<div class="row mt16 o_settings_container" name="axm_sellers">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_seller_user_type"><div class="o_setting_right_pane"><span class="o_form_label">Seller Accounts</span><div class="text-muted">Portal sellers work from the website dashboard. Internal sellers get the Marketplace app in the backend after approval</div><div class="content-group"><div class="mt-2"><field name="axm_seller_user_type" widget="radio"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_auto_approve_seller"><div class="o_setting_left_pane"><field name="axm_auto_approve_seller"/></div><div class="o_setting_right_pane"><label for="axm_auto_approve_seller"/><div class="text-muted">Approve new sellers as soon as they sign up</div></div></div>
+                    </div>
+                    <h2>Products and Stock</h2>
+<div class="row mt16 o_settings_container" name="axm_products">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_auto_approve_product"><div class="o_setting_left_pane"><field name="axm_auto_approve_product"/></div><div class="o_setting_right_pane"><label for="axm_auto_approve_product"/><div class="text-muted">Publish seller products as soon as they are submitted</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_auto_approve_stock"><div class="o_setting_left_pane"><field name="axm_auto_approve_stock"/></div><div class="o_setting_right_pane"><label for="axm_auto_approve_stock"/><div class="text-muted">Add requested quantities to the stock without review</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_warehouse"><div class="o_setting_right_pane"><span class="o_form_label">Marketplace Warehouse</span><div class="text-muted">Warehouse that receives the quantities of approved stock requests</div><div class="content-group"><div class="mt-2"><field name="axm_warehouse_id" options="{'no_create': True}"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_low_stock"><div class="o_setting_right_pane"><span class="o_form_label">Low Stock Alert</span><div class="text-muted">Alert sellers when a product reaches this quantity; each seller can have his own</div><div class="content-group"><div class="mt-2"><field name="axm_low_stock_qty"/></div></div></div></div>
+                    </div>
+                    <h2>Commission and Payments</h2>
+<div class="row mt16 o_settings_container" name="axm_payments">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_commission"><div class="o_setting_right_pane"><span class="o_form_label">Commission</span><div class="text-muted">Share of each seller sale kept by the marketplace, in percent of the untaxed amount. Sellers can have their own</div><div class="content-group"><div class="mt-2"><field name="axm_commission"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_payment_min"><div class="o_setting_right_pane"><span class="o_form_label">Minimum Payment Request</span><div class="text-muted">Sellers cannot request less than this amount</div><div class="content-group"><div class="mt-2"><field name="axm_payment_min"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_payment_hold"><div class="o_setting_right_pane"><span class="o_form_label">Waiting Period</span><div class="text-muted">Days after delivery before earnings can be paid out</div><div class="content-group"><div class="mt-2"><field name="axm_payment_hold_days"/></div></div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_auto_payout"><div class="o_setting_left_pane"><field name="axm_auto_payout"/></div><div class="o_setting_right_pane"><label for="axm_auto_payout"/><div class="text-muted">Create a payment request for the available balance of every seller each month</div></div></div>
+                    </div>
+                    <h2>Website</h2>
+<div class="row mt16 o_settings_container" name="axm_website">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_review_auto_publish"><div class="o_setting_left_pane"><field name="axm_review_auto_publish"/></div><div class="o_setting_right_pane"><label for="axm_review_auto_publish"/><div class="text-muted">Publish customer reviews of sellers without moderation</div></div></div>
+                    </div>
+                    <h2>Email Notifications</h2>
+<div class="row mt16 o_settings_container" name="axm_mails">
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_mail_seller"><div class="o_setting_left_pane"><field name="axm_mail_seller"/></div><div class="o_setting_right_pane"><label for="axm_mail_seller"/><div class="text-muted">Seller requests to the marketplace, and approval or denial to sellers</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_mail_product"><div class="o_setting_left_pane"><field name="axm_mail_product"/></div><div class="o_setting_right_pane"><label for="axm_mail_product"/><div class="text-muted">Approval or rejection of products</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_mail_order"><div class="o_setting_left_pane"><field name="axm_mail_order"/></div><div class="o_setting_right_pane"><label for="axm_mail_order"/><div class="text-muted">New seller orders to sellers</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_mail_stock"><div class="o_setting_left_pane"><field name="axm_mail_stock"/></div><div class="o_setting_right_pane"><label for="axm_mail_stock"/><div class="text-muted">Stock request results and low stock alerts</div></div></div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="axm_mail_payment"><div class="o_setting_left_pane"><field name="axm_mail_payment"/></div><div class="o_setting_right_pane"><label for="axm_mail_payment"/><div class="text-muted">Payment requests and their progress</div></div></div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
