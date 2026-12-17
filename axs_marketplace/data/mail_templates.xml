@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <record id="mail_seller_request" model="mail.template">
+        <field name="name">Marketplace: new seller request</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">New seller request: {{ object.axm_shop_name or object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="email_to">{{ user.company_id.email or user.email }}</field>
+        <field name="lang">{{ user.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>A new seller asked to join the marketplace.</p>
+    <p><strong t-out="object.axm_shop_name or object.name"/> (<t t-out="object.email or ''"/>)</p>
+    <p>Open Marketplace &gt; Sellers to approve or deny the request.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_seller_status" model="mail.template">
+        <field name="name">Marketplace: seller status</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Your seller account: {{ dict(object._fields['axm_seller_state'].selection).get(object.axm_seller_state) }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.id }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.name"/>,</p>
+    <t t-if="object.axm_seller_state == 'approved'">
+        <p>Your seller account for <strong t-out="object.axm_shop_name or object.name"/> is approved. You can now add products from your seller dashboard.</p>
+    </t>
+    <t t-else="">
+        <p>Your seller request was not approved.</p>
+        <p t-if="object.axm_deny_reason_id">Reason: <t t-out="object.axm_deny_reason_id.name"/></p>
+        <p t-if="object.axm_deny_note" t-out="object.axm_deny_note"/>
+    </t>
+</div>
+        </field>
+    </record>
+    <record id="mail_product_status" model="mail.template">
+        <field name="name">Marketplace: product status</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="subject">{{ object.name }}: {{ dict(object._fields['axm_state'].selection).get(object.axm_state) }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.axm_seller_id.id }}</field>
+        <field name="lang">{{ object.axm_seller_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.axm_seller_id.name"/>,</p>
+    <t t-if="object.axm_state == 'approved'">
+        <p>Your product <strong t-out="object.name"/> is approved and published on the website.</p>
+    </t>
+    <t t-else="">
+        <p>Your product <strong t-out="object.name"/> was not approved.</p>
+        <p t-if="object.axm_reject_reason_id">Reason: <t t-out="object.axm_reject_reason_id.name"/></p>
+        <p t-if="object.axm_reject_note" t-out="object.axm_reject_note"/>
+    </t>
+</div>
+        </field>
+    </record>
+    <record id="mail_new_order" model="mail.template">
+        <field name="name">Marketplace: new seller order</field>
+        <field name="model_id" ref="model_axm_sub_order"/>
+        <field name="subject">New order {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.seller_id.id }}</field>
+        <field name="lang">{{ object.seller_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.seller_id.name"/>,</p>
+    <p>You have a new order <strong t-out="object.name"/> from <t t-out="object.partner_id.name"/>.</p>
+    <ul>
+        <li t-foreach="object.line_ids" t-as="line"><t t-out="line.product_uom_qty"/> x <t t-out="line.product_id.display_name"/></li>
+    </ul>
+    <p>Accept and ship it from your seller dashboard.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_low_stock" model="mail.template">
+        <field name="name">Marketplace: low stock</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="subject">Low stock: {{ object.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.axm_seller_id.id }}</field>
+        <field name="lang">{{ object.axm_seller_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.axm_seller_id.name"/>,</p>
+    <p>Only <strong t-out="object.qty_available"/> left of <strong t-out="object.name"/>. Request more stock from your seller dashboard.</p>
+</div>
+        </field>
+    </record>
+    <record id="mail_stock_status" model="mail.template">
+        <field name="name">Marketplace: stock request status</field>
+        <field name="model_id" ref="model_axm_stock_request"/>
+        <field name="subject">Stock request {{ object.name }}: {{ dict(object._fields['state'].selection).get(object.state) }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.seller_id.id }}</field>
+        <field name="lang">{{ object.seller_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.seller_id.name"/>,</p>
+    <p>Your request <strong t-out="object.name"/> for <t t-out="object.quantity"/> x <t t-out="object.product_tmpl_id.name"/> is <strong t-out="dict(object._fields['state'].selection).get(object.state)"/>.</p>
+    <p t-if="object.reject_reason_id">Reason: <t t-out="object.reject_reason_id.name"/></p>
+</div>
+        </field>
+    </record>
+    <record id="mail_payment_status" model="mail.template">
+        <field name="name">Marketplace: payment status</field>
+        <field name="model_id" ref="model_axm_payment"/>
+        <field name="subject">Payment {{ object.name }}: {{ dict(object._fields['state'].selection).get(object.state) }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted if 'company_id' in object._fields and object.company_id else user.company_id.email_formatted) or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.seller_id.id }}</field>
+        <field name="lang">{{ object.seller_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.seller_id.name"/>,</p>
+    <p>Your payment <strong t-out="object.name"/> of <t t-out="object.amount" t-options="{'widget': 'monetary', 'display_currency': object.currency_id}"/> is <strong t-out="dict(object._fields['state'].selection).get(object.state)"/>.</p>
+    <p t-if="object.payment_ref">Payment reference: <t t-out="object.payment_ref"/></p>
+</div>
+        </field>
+    </record>
+    </data>
+</odoo>
