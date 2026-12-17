@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.axm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Marketplace" string="Marketplace" name="axs_marketplace" logo="/axs_marketplace/static/description/icon.png" groups="axs_marketplace.group_manager">
+                    <block title="Sellers" name="axm_sellers">
+                        <setting id="axm_seller_user_type" string="Seller Accounts" help="Portal sellers work from the website dashboard. Internal sellers get the Marketplace app in the backend after approval">
+                            <field name="axm_seller_user_type" widget="radio"/>
+                        </setting>
+                        <setting id="axm_auto_approve_seller" help="Approve new sellers as soon as they sign up">
+                            <field name="axm_auto_approve_seller"/>
+                        </setting>
+                    </block>
+                    <block title="Products and Stock" name="axm_products">
+                        <setting id="axm_auto_approve_product" help="Publish seller products as soon as they are submitted">
+                            <field name="axm_auto_approve_product"/>
+                        </setting>
+                        <setting id="axm_auto_approve_stock" help="Add requested quantities to the stock without review">
+                            <field name="axm_auto_approve_stock"/>
+                        </setting>
+                        <setting id="axm_warehouse" string="Marketplace Warehouse" help="Warehouse that receives the quantities of approved stock requests">
+                            <field name="axm_warehouse_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="axm_low_stock" string="Low Stock Alert" help="Alert sellers when a product reaches this quantity; each seller can have his own">
+                            <field name="axm_low_stock_qty"/>
+                        </setting>
+                    </block>
+                    <block title="Commission and Payments" name="axm_payments">
+                        <setting id="axm_commission" string="Commission" help="Share of each seller sale kept by the marketplace, in percent of the untaxed amount. Sellers can have their own">
+                            <field name="axm_commission"/>
+                        </setting>
+                        <setting id="axm_payment_min" string="Minimum Payment Request" help="Sellers cannot request less than this amount">
+                            <field name="axm_payment_min"/>
+                        </setting>
+                        <setting id="axm_payment_hold" string="Waiting Period" help="Days after delivery before earnings can be paid out">
+                            <field name="axm_payment_hold_days"/>
+                        </setting>
+                        <setting id="axm_auto_payout" help="Create a payment request for the available balance of every seller each month">
+                            <field name="axm_auto_payout"/>
+                        </setting>
+                    </block>
+                    <block title="Website" name="axm_website">
+                        <setting id="axm_review_auto_publish" help="Publish customer reviews of sellers without moderation">
+                            <field name="axm_review_auto_publish"/>
+                        </setting>
+                    </block>
+                    <block title="Email Notifications" name="axm_mails">
+                        <setting id="axm_mail_seller" help="Seller requests to the marketplace, and approval or denial to sellers">
+                            <field name="axm_mail_seller"/>
+                        </setting>
+                        <setting id="axm_mail_product" help="Approval or rejection of products">
+                            <field name="axm_mail_product"/>
+                        </setting>
+                        <setting id="axm_mail_order" help="New seller orders to sellers">
+                            <field name="axm_mail_order"/>
+                        </setting>
+                        <setting id="axm_mail_stock" help="Stock request results and low stock alerts">
+                            <field name="axm_mail_stock"/>
+                        </setting>
+                        <setting id="axm_mail_payment" help="Payment requests and their progress">
+                            <field name="axm_mail_payment"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

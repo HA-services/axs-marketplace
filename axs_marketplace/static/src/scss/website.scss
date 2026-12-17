@@ -1,0 +1,148 @@
+// AXSync Multi-Vendor Marketplace: website pages and the seller dashboard.
+
+.o_axm_page {
+    --axm-accent: var(--o-color-1, #2563eb);
+}
+
+.o_axm_hero {
+    color: #ffffff;
+    background: linear-gradient(120deg, #0f172a, #1e3a8a 60%, #2563eb);
+
+    .o_axm_search {
+        max-width: 420px;
+    }
+}
+
+.o_axm_seller_card, .o_axm_product_card {
+    overflow: hidden;
+    border-radius: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+}
+
+.o_axm_card_banner {
+    height: 90px;
+    background: linear-gradient(120deg, #1e3a8a, #60a5fa) center / cover no-repeat;
+}
+
+.o_axm_seller_card .o_axm_logo {
+    width: 64px;
+    height: 64px;
+    margin-top: -48px;
+    border: 3px solid #ffffff;
+    background: #ffffff;
+    object-fit: cover;
+}
+
+.o_axm_product_card .card-img-top {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #f8fafc;
+}
+
+.o_axm_shop_banner {
+    height: 240px;
+    background: linear-gradient(120deg, #0f172a, #1d4ed8 70%, #60a5fa) center / cover no-repeat;
+}
+
+.o_axm_shop_head {
+    position: relative;
+    z-index: 2;
+    margin-top: -56px;
+
+    > .flex-grow-1 {
+        padding-top: 64px;
+    }
+}
+
+.o_axm_logo_lg {
+    width: 120px;
+    height: 120px;
+    border: 4px solid #ffffff;
+    background: #ffffff;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+
+.o_axm_logo_sm {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+}
+
+.o_axm_thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    background: #f1f5f9;
+}
+
+.o_axm_stars {
+    color: #f59e0b;
+    white-space: nowrap;
+}
+
+.o_axm_pre {
+    white-space: pre-line;
+}
+
+.o_axm_card {
+    border-radius: 12px;
+
+    .o_axm_card_value {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--bs-body-color, #111827);
+    }
+}
+
+.o_axm_tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    .nav-link {
+        white-space: nowrap;
+    }
+}
+
+.o_axm_badge {
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.o_axm_badge_approved, .o_axm_badge_done, .o_axm_badge_paid, .o_axm_badge_published {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.o_axm_badge_pending, .o_axm_badge_requested, .o_axm_badge_new {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.o_axm_badge_rejected, .o_axm_badge_denied, .o_axm_badge_cancel {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.o_axm_badge_shipped, .o_axm_badge_progress {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+@media (max-width: 575.98px) {
+    .o_axm_shop_banner {
+        height: 150px;
+    }
+    .o_axm_logo_lg {
+        width: 88px;
+        height: 88px;
+    }
+}

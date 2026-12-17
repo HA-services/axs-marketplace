@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_review_list" model="ir.ui.view">
+        <field name="name">axm.seller.review.list</field>
+        <field name="model">axm.seller.review</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'hidden'">
+                <field name="create_date" string="Date"/>
+                <field name="seller_id"/>
+                <field name="author_id"/>
+                <field name="rating"/>
+                <field name="title"/>
+                <field name="helpful_count" optional="show"/>
+                <field name="unhelpful_count" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'" decoration-warning="state == 'pending'"/>
+                <button name="action_axm_publish" type="object" string="Publish" icon="fa-check" invisible="state == 'published'" groups="axs_marketplace.group_officer"/>
+                <button name="action_axm_hide" type="object" string="Hide" icon="fa-eye-slash" invisible="state == 'hidden'" groups="axs_marketplace.group_officer"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_review_form" model="ir.ui.view">
+        <field name="name">axm.seller.review.form</field>
+        <field name="model">axm.seller.review</field>
+        <field name="arch" type="xml">
+            <form string="Seller Review">
+                <header>
+                    <button name="action_axm_publish" type="object" string="Publish" class="btn-primary" invisible="state == 'published'" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_hide" type="object" string="Hide" invisible="state == 'hidden'" groups="axs_marketplace.group_officer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="seller_id" options="{'no_create': True}"/>
+                            <field name="author_id" options="{'no_create': True}"/>
+                            <field name="rating"/>
+                            <field name="recommend"/>
+                        </group>
+                        <group>
+                            <field name="helpful_count"/>
+                            <field name="unhelpful_count"/>
+                        </group>
+                    </group>
+                    <field name="title" placeholder="Title"/>
+                    <field name="body" placeholder="Review"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_review_search" model="ir.ui.view">
+        <field name="name">axm.seller.review.search</field>
+        <field name="model">axm.seller.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="seller_id"/>
+                <field name="author_id"/>
+                <filter name="pending" string="To Moderate" domain="[('state', '=', 'pending')]"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_reviews" model="ir.actions.act_window">
+        <field name="name">Seller Reviews</field>
+        <field name="res_model">axm.seller.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No review yet</p>
+            <p>Customers review sellers from their shop page.</p>
+        </field>
+    </record>
+
+    <record id="view_upload_list" model="ir.ui.view">
+        <field name="name">axm.upload.list</field>
+        <field name="model">axm.upload</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="error_count &gt; 0">
+                <field name="create_date"/>
+                <field name="seller_id" groups="axs_marketplace.group_officer"/>
+                <field name="upload_type"/>
+                <field name="filename"/>
+                <field name="created_count"/>
+                <field name="error_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_upload_form" model="ir.ui.view">
+        <field name="name">axm.upload.form</field>
+        <field name="model">axm.upload</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Upload" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="seller_id"/>
+                            <field name="upload_type"/>
+                            <field name="filename"/>
+                        </group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="created_count"/>
+                            <field name="error_count"/>
+                        </group>
+                    </group>
+                    <field name="errors" invisible="not errors"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_uploads" model="ir.actions.act_window">
+        <field name="name">Bulk Uploads</field>
+        <field name="res_model">axm.upload</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_reason_list" model="ir.ui.view">
+        <field name="name">axm.reject.reason.list</field>
+        <field name="model">axm.reject.reason</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="applies_to"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_reasons" model="ir.actions.act_window">
+        <field name="name">Rejection Reasons</field>
+        <field name="res_model">axm.reject.reason</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_reject_wizard_form" model="ir.ui.view">
+        <field name="name">axm.reject.wizard.form</field>
+        <field name="model">axm.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="applies_to" invisible="1"/>
+                <group>
+                    <field name="reason_id" options="{'no_create': True}"/>
+                    <field name="note" placeholder="Explain what the seller should change..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dashboard" model="ir.actions.client">
+        <field name="name">Marketplace Dashboard</field>
+        <field name="tag">axm_dashboard</field>
+        <field name="path">marketplace</field>
+    </record>
+
+    <record id="action_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'axs_marketplace'}</field>
+    </record>
+
+    <menuitem id="menu_root" name="Marketplace" sequence="25" web_icon="axs_marketplace,static/description/icon.png" groups="axs_marketplace.group_seller,axs_marketplace.group_officer"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_dashboard" sequence="1"/>
+    <menuitem id="menu_sellers" name="Sellers" parent="menu_root" action="action_sellers" sequence="10" groups="axs_marketplace.group_officer"/>
+    <menuitem id="menu_catalog" name="Catalog" parent="menu_root" sequence="20"/>
+    <menuitem id="menu_products" name="Seller Products" parent="menu_catalog" action="action_products" sequence="1" groups="axs_marketplace.group_officer"/>
+    <menuitem id="menu_my_products" name="My Products" parent="menu_catalog" action="action_my_products" sequence="2" groups="axs_marketplace.group_seller"/>
+    <menuitem id="menu_stock_requests" name="Stock Requests" parent="menu_catalog" action="action_stock_requests" sequence="5"/>
+    <menuitem id="menu_uploads" name="Bulk Uploads" parent="menu_catalog" action="action_uploads" sequence="9"/>
+    <menuitem id="menu_orders" name="Seller Orders" parent="menu_root" action="action_sub_orders" sequence="30"/>
+    <menuitem id="menu_payments" name="Payments" parent="menu_root" action="action_payments" sequence="40"/>
+    <menuitem id="menu_reviews" name="Reviews" parent="menu_root" action="action_reviews" sequence="50"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90" groups="axs_marketplace.group_manager"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_settings" sequence="1" groups="base.group_system"/>
+    <menuitem id="menu_reasons" name="Rejection Reasons" parent="menu_config" action="action_reasons" sequence="5"/>
+</odoo>
