@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sub_order_list" model="ir.ui.view">
+        <field name="name">axm.sub.order.list</field>
+        <field name="model">axm.sub.order</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state == 'cancel'" decoration-info="state == 'new'">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="date_order"/>
+                <field name="seller_id" groups="axs_marketplace.group_officer"/>
+                <field name="partner_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="commission_amount" sum="Commission" optional="show"/>
+                <field name="seller_amount" sum="Earnings" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'new'" decoration-info="state in ('approved', 'shipped')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sub_order_form" model="ir.ui.view">
+        <field name="name">axm.sub.order.form</field>
+        <field name="model">axm.sub.order</field>
+        <field name="arch" type="xml">
+            <form string="Seller Order" create="false">
+                <header>
+                    <button name="action_axm_accept" type="object" string="Accept" class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_axm_ship" type="object" string="Mark as Shipped" class="btn-primary" invisible="state not in ('new', 'approved')"/>
+                    <button name="action_axm_done" type="object" string="Mark as Delivered" class="btn-primary" invisible="state != 'shipped'"/>
+                    <button name="action_axm_print" type="object" string="Print"/>
+                    <button name="action_axm_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancel')" confirm="Cancel this seller order?"/>
+                    <button name="action_axm_reset" type="object" string="Reopen" invisible="state != 'cancel'" groups="axs_marketplace.group_officer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,approved,shipped,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_id" readonly="1"/>
+                            <field name="date_order"/>
+                            <field name="seller_id" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="partner_shipping_id"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount_untaxed"/>
+                            <field name="amount_total"/>
+                            <field name="commission_rate"/>
+                            <field name="commission_amount"/>
+                            <field name="seller_amount"/>
+                            <field name="tracking_ref" readonly="state in ('done', 'cancel')"/>
+                            <field name="done_date" invisible="not done_date"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <tree>
+                            <field name="product_id"/>
+                            <field name="name" optional="hide"/>
+                            <field name="product_uom_qty"/>
+                            <field name="price_unit"/>
+                            <field name="price_subtotal"/>
+                            <field name="price_total"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sub_order_search" model="ir.ui.view">
+        <field name="name">axm.sub.order.search</field>
+        <field name="model">axm.sub.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="seller_id"/>
+                <field name="partner_id"/>
+                <filter name="to_process" string="To Process" domain="[('state', 'in', ('new', 'approved'))]"/>
+                <filter name="shipped" string="Shipped" domain="[('state', '=', 'shipped')]"/>
+                <filter name="done" string="Delivered" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="group_seller" string="Seller" context="{'group_by': 'seller_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_sub_order_pivot" model="ir.ui.view">
+        <field name="name">axm.sub.order.pivot</field>
+        <field name="model">axm.sub.order</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="seller_id" type="row"/>
+                <field name="date_order" interval="month" type="col"/>
+                <field name="amount_untaxed" type="measure"/>
+                <field name="commission_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_sub_order_graph" model="ir.ui.view">
+        <field name="name">axm.sub.order.graph</field>
+        <field name="model">axm.sub.order</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date_order" interval="month"/>
+                <field name="amount_untaxed" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_sub_orders" model="ir.actions.act_window">
+        <field name="name">Seller Orders</field>
+        <field name="res_model">axm.sub.order</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No seller order yet</p>
+            <p>Confirmed customer orders with marketplace products are split into one order per seller.</p>
+        </field>
+    </record>
+
+    <record id="view_stock_request_list" model="ir.ui.view">
+        <field name="name">axm.stock.request.list</field>
+        <field name="model">axm.stock.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="seller_id" groups="axs_marketplace.group_officer"/>
+                <field name="product_tmpl_id"/>
+                <field name="quantity"/>
+                <field name="create_date" string="Date"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'requested'" decoration-danger="state == 'rejected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stock_request_form" model="ir.ui.view">
+        <field name="name">axm.stock.request.form</field>
+        <field name="model">axm.stock.request</field>
+        <field name="arch" type="xml">
+            <form string="Stock Request">
+                <header>
+                    <button name="action_axm_request" type="object" string="Send Request" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_axm_approve" type="object" string="Approve" class="btn-primary" invisible="state not in ('draft', 'requested')" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_open_reject" type="object" string="Reject" invisible="state not in ('draft', 'requested')" groups="axs_marketplace.group_officer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="seller_id" readonly="state != 'draft'" options="{'no_create': True}" groups="axs_marketplace.group_officer"/>
+                            <field name="product_tmpl_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="product_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="quantity" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="location_id" invisible="not location_id"/>
+                            <field name="reject_reason_id" invisible="state != 'rejected'" readonly="1"/>
+                            <field name="reject_note" invisible="state != 'rejected'" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Note for the marketplace team..."/>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stock_request_search" model="ir.ui.view">
+        <field name="name">axm.stock.request.search</field>
+        <field name="model">axm.stock.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="seller_id"/>
+                <filter name="requested" string="To Approve" domain="[('state', '=', 'requested')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_requests" model="ir.actions.act_window">
+        <field name="name">Stock Requests</field>
+        <field name="res_model">axm.stock.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No stock request</p>
+            <p>Sellers ask for stock here; approved requests add the quantity to the marketplace warehouse.</p>
+        </field>
+    </record>
+
+    <record id="view_payment_list" model="ir.ui.view">
+        <field name="name">axm.payment.list</field>
+        <field name="model">axm.payment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="seller_id" groups="axs_marketplace.group_officer"/>
+                <field name="request_date"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="payment_date" optional="show"/>
+                <field name="payment_ref" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-warning="state == 'requested'" decoration-info="state in ('progress', 'approved')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_payment_form" model="ir.ui.view">
+        <field name="name">axm.payment.form</field>
+        <field name="model">axm.payment</field>
+        <field name="arch" type="xml">
+            <form string="Seller Payment">
+                <header>
+                    <button name="action_axm_progress" type="object" string="Start Processing" invisible="state != 'requested'" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_approve" type="object" string="Approve" class="btn-primary" invisible="state not in ('requested', 'progress')" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_paid" type="object" string="Mark as Paid" class="btn-primary" invisible="state != 'approved'" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_cancel" type="object" string="Cancel" invisible="state in ('paid', 'cancel')" groups="axs_marketplace.group_officer"/>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,progress,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="seller_id" readonly="state != 'requested'" options="{'no_create': True}"/>
+                            <field name="amount" readonly="state not in ('requested', 'progress')"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="request_date"/>
+                            <field name="automatic" invisible="not automatic"/>
+                        </group>
+                        <group>
+                            <field name="payment_ref" readonly="state in ('paid', 'cancel')"/>
+                            <field name="payment_date" invisible="state != 'paid'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Note..."/>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payment_search" model="ir.ui.view">
+        <field name="name">axm.payment.search</field>
+        <field name="model">axm.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="seller_id"/>
+                <filter name="open" string="To Process" domain="[('state', 'in', ('requested', 'progress', 'approved'))]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <group>
+                    <filter name="group_seller" string="Seller" context="{'group_by': 'seller_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payments" model="ir.actions.act_window">
+        <field name="name">Seller Payments</field>
+        <field name="res_model">axm.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No payment yet</p>
+            <p>Sellers request payments of their available balance; approve and pay them here.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_seller_list" model="ir.ui.view">
+        <field name="name">axm.seller.list</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="axm_seller_state == 'pending'" decoration-muted="axm_seller_state == 'denied'">
+                <field name="axm_shop_name"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="axm_seller_since" optional="show"/>
+                <field name="axm_product_count" optional="show"/>
+                <field name="axm_order_count" optional="show"/>
+                <field name="axm_sales" optional="show"/>
+                <field name="axm_available" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="axm_seller_state" widget="badge" decoration-success="axm_seller_state == 'approved'" decoration-warning="axm_seller_state == 'pending'" decoration-danger="axm_seller_state == 'denied'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_seller_kanban" model="ir.ui.view">
+        <field name="name">axm.seller.kanban</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <kanban class="o_axm_seller_kanban" default_group_by="axm_seller_state">
+                <field name="id"/>
+                <field name="axm_seller_state"/>
+                <templates>
+                    <t t-name="kanban-box"><div class="oe_kanban_global_click">
+                        <div class="d-flex gap-2">
+                            <img t-att-src="'/web/image/res.partner/' + record.id.raw_value + '/avatar_128'" class="rounded" width="48" height="48" alt="Seller"/>
+                            <div class="flex-grow-1 min-w-0">
+                                <strong class="d-block text-truncate"><field name="axm_shop_name"/></strong>
+                                <div class="text-muted text-truncate"><field name="name"/></div>
+                                <div class="small mt-1"><field name="axm_product_count"/> products, <field name="axm_order_count"/> orders</div>
+                            </div>
+                        </div>
+                    </div></t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_seller_form" model="ir.ui.view">
+        <field name="name">axm.seller.form</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Seller">
+                <header>
+                    <button name="action_axm_submit" type="object" string="Submit for Approval" class="btn-primary" invisible="axm_seller_state not in ('new', 'denied')"/>
+                    <button name="action_axm_approve" type="object" string="Approve" class="btn-primary" invisible="axm_seller_state not in ('new', 'pending', 'denied')" groups="axs_marketplace.group_officer"/>
+                    <button name="action_axm_open_deny" type="object" string="Deny" invisible="axm_seller_state not in ('new', 'pending', 'approved')" groups="axs_marketplace.group_officer"/>
+                    <field name="axm_seller_state" widget="statusbar" statusbar_visible="new,pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_axm_open_products" type="object" icon="fa-cubes">
+                            <field name="axm_product_count" widget="statinfo" string="Products"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_axm_open_orders" type="object" icon="fa-shopping-cart">
+                            <field name="axm_order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_axm_open_payments" type="object" icon="fa-money">
+                            <field name="axm_paid" widget="statinfo" string="Paid"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_axm_open_reviews" type="object" icon="fa-star">
+                            <field name="axm_review_count" widget="statinfo" string="Reviews"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="axm_shop_name"/>
+                        <h1><field name="axm_shop_name" placeholder="Shop name"/></h1>
+                        <field name="axm_shop_tagline" placeholder="Tagline"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="axm_seller_state != 'denied'">
+                        <strong>Denied: </strong><field name="axm_deny_reason_id" readonly="1" class="d-inline"/>
+                        <div><field name="axm_deny_note" readonly="1"/></div>
+                    </div>
+                    <group>
+                        <group string="Contact">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="axm_seller_since"/>
+                        </group>
+                        <group string="Balance">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="axm_sales"/>
+                            <field name="axm_earned"/>
+                            <field name="axm_waiting"/>
+                            <field name="axm_paid"/>
+                            <field name="axm_available"/>
+                            <field name="axm_rating"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Shop" name="axm_shop">
+                            <group>
+                                <group>
+                                    <field name="axm_shop_slug"/>
+                                    <field name="axm_shop_published" widget="boolean_toggle"/>
+                                    <field name="axm_commission_custom"/>
+                                    <field name="axm_commission" invisible="not axm_commission_custom"/>
+                                    <field name="axm_low_stock_qty"/>
+                                </group>
+                                <group>
+                                    <field name="axm_shop_banner" widget="image" class="o_axm_banner_field"/>
+                                </group>
+                            </group>
+                            <field name="axm_shop_description" placeholder="Describe the shop for customers..."/>
+                        </page>
+                        <page string="Social Links" name="axm_social">
+                            <group>
+                                <group>
+                                    <field name="website" widget="url"/>
+                                    <field name="axm_facebook" widget="url"/>
+                                    <field name="axm_instagram" widget="url"/>
+                                </group>
+                                <group>
+                                    <field name="axm_linkedin" widget="url"/>
+                                    <field name="axm_x" widget="url"/>
+                                    <field name="axm_youtube" widget="url"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Address" name="axm_address">
+                            <group>
+                                <field name="street"/>
+                                <field name="city"/>
+                                <field name="zip"/>
+                                <field name="country_id"/>
+                                <field name="vat"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_seller_search" model="ir.ui.view">
+        <field name="name">axm.seller.search</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="axm_shop_name"/>
+                <field name="name"/>
+                <field name="email"/>
+                <filter name="pending" string="Pending Approval" domain="[('axm_seller_state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('axm_seller_state', '=', 'approved')]"/>
+                <filter name="denied" string="Denied" domain="[('axm_seller_state', '=', 'denied')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'axm_seller_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sellers" model="ir.actions.act_window">
+        <field name="name">Sellers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('axm_seller_state', '!=', False)]</field>
+        <field name="context">{'default_axm_seller_state': 'new', 'default_is_company': True}</field>
+        <field name="search_view_id" ref="view_seller_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No seller yet</p>
+            <p>Sellers sign up from the website at /seller/signup, or create one here.</p>
+        </field>
+    </record>
+    <record id="action_sellers_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_seller_kanban"/>
+        <field name="act_window_id" ref="action_sellers"/>
+    </record>
+    <record id="action_sellers_list" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_seller_list"/>
+        <field name="act_window_id" ref="action_sellers"/>
+    </record>
+    <record id="action_sellers_form" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_seller_form"/>
+        <field name="act_window_id" ref="action_sellers"/>
+    </record>
+</odoo>

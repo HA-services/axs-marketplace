@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- internal sellers: their own records only -->
+    <record id="rule_product_template_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own products</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="domain_force">[('axm_seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_product_product_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own product variants</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="domain_force">[('product_tmpl_id.axm_seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_sub_order_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own orders</field>
+        <field name="model_id" ref="model_axm_sub_order"/>
+        <field name="domain_force">[('seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_sale_order_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see the customer orders of their sales</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[('axm_sub_order_ids.seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_sale_order_line_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own order lines</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="domain_force">[('axm_sub_order_id.seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_stock_request_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own stock requests</field>
+        <field name="model_id" ref="model_axm_stock_request"/>
+        <field name="domain_force">[('seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_payment_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own payments</field>
+        <field name="model_id" ref="model_axm_payment"/>
+        <field name="domain_force">[('seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_review_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see the reviews of their shop</field>
+        <field name="model_id" ref="model_axm_seller_review"/>
+        <field name="domain_force">[('seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <record id="rule_upload_seller" model="ir.rule">
+        <field name="name">Marketplace: sellers see their own uploads</field>
+        <field name="model_id" ref="model_axm_upload"/>
+        <field name="domain_force">[('seller_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_seller'))]"/>
+    </record>
+    <!-- officers: every seller -->
+    <record id="rule_product_template_officer" model="ir.rule">
+        <field name="name">Marketplace: officers see every product</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_officer'))]"/>
+    </record>
+    <record id="rule_product_product_officer" model="ir.rule">
+        <field name="name">Marketplace: officers see every product variant</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_officer'))]"/>
+    </record>
+    <!-- multi-company -->
+    <record id="rule_sub_order_company" model="ir.rule">
+        <field name="name">Marketplace: seller orders of the allowed companies</field>
+        <field name="model_id" ref="model_axm_sub_order"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_payment_company" model="ir.rule">
+        <field name="name">Marketplace: seller payments of the allowed companies</field>
+        <field name="model_id" ref="model_axm_payment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_stock_request_company" model="ir.rule">
+        <field name="name">Marketplace: stock requests of the allowed companies</field>
+        <field name="model_id" ref="model_axm_stock_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

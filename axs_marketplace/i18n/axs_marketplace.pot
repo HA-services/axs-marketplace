@@ -1,0 +1,3221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* axs_marketplace
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 12:56+0000\n"
+"PO-Revision-Date: 2026-12-17 12:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "%(created)s created, %(errors)s errors."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/sub_order.py:0
+msgid "%(order)s is %(state)s and cannot move to this status."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "%(payment)s cannot move to this status from %(state)s."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/stock_request.py:0
+msgid "%s is not tracked in stock."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.report,print_report_name:axs_marketplace.action_report_sub_order
+msgid "'Seller Order - %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid ", customer order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid ", up to your available balance."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "-day waiting period"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid ""
+".\n"
+"                            Products columns: name, price, description, category, quantity, reference, image (file name in the ZIP).\n"
+"                            Stock columns: reference or name, quantity. Up to 1,000 rows per file."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "12 months"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "30 days"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "7 days"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_seller_request
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>A new seller asked to join the marketplace.</p>\n"
+"    <p><strong t-out=\"object.axm_shop_name or object.name\"/> (<t t-out=\"object.email or ''\"/>)</p>\n"
+"    <p>Open Marketplace &gt; Sellers to approve or deny the request.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_low_stock
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.axm_seller_id.name\"/>,</p>\n"
+"    <p>Only <strong t-out=\"object.qty_available\"/> left of <strong t-out=\"object.name\"/>. Request more stock from your seller dashboard.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_product_status
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.axm_seller_id.name\"/>,</p>\n"
+"    <t t-if=\"object.axm_state == 'approved'\">\n"
+"        <p>Your product <strong t-out=\"object.name\"/> is approved and published on the website.</p>\n"
+"    </t>\n"
+"    <t t-else=\"\">\n"
+"        <p>Your product <strong t-out=\"object.name\"/> was not approved.</p>\n"
+"        <p t-if=\"object.axm_reject_reason_id\">Reason: <t t-out=\"object.axm_reject_reason_id.name\"/></p>\n"
+"        <p t-if=\"object.axm_reject_note\" t-out=\"object.axm_reject_note\"/>\n"
+"    </t>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_seller_status
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.name\"/>,</p>\n"
+"    <t t-if=\"object.axm_seller_state == 'approved'\">\n"
+"        <p>Your seller account for <strong t-out=\"object.axm_shop_name or object.name\"/> is approved. You can now add products from your seller dashboard.</p>\n"
+"    </t>\n"
+"    <t t-else=\"\">\n"
+"        <p>Your seller request was not approved.</p>\n"
+"        <p t-if=\"object.axm_deny_reason_id\">Reason: <t t-out=\"object.axm_deny_reason_id.name\"/></p>\n"
+"        <p t-if=\"object.axm_deny_note\" t-out=\"object.axm_deny_note\"/>\n"
+"    </t>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_new_order
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.seller_id.name\"/>,</p>\n"
+"    <p>You have a new order <strong t-out=\"object.name\"/> from <t t-out=\"object.partner_id.name\"/>.</p>\n"
+"    <ul>\n"
+"        <li t-foreach=\"object.line_ids\" t-as=\"line\"><t t-out=\"line.product_uom_qty\"/> x <t t-out=\"line.product_id.display_name\"/></li>\n"
+"    </ul>\n"
+"    <p>Accept and ship it from your seller dashboard.</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_payment_status
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.seller_id.name\"/>,</p>\n"
+"    <p>Your payment <strong t-out=\"object.name\"/> of <t t-out=\"object.amount\" t-options=\"{'widget': 'monetary', 'display_currency': object.currency_id}\"/> is <strong t-out=\"dict(object._fields['state'].selection).get(object.state)\"/>.</p>\n"
+"    <p t-if=\"object.payment_ref\">Payment reference: <t t-out=\"object.payment_ref\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,body_html:axs_marketplace.mail_stock_status
+msgid ""
+"<div style=\"font-family: Arial, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.seller_id.name\"/>,</p>\n"
+"    <p>Your request <strong t-out=\"object.name\"/> for <t t-out=\"object.quantity\"/> x <t t-out=\"object.product_tmpl_id.name\"/> is <strong t-out=\"dict(object._fields['state'].selection).get(object.state)\"/>.</p>\n"
+"    <p t-if=\"object.reject_reason_id\">Reason: <t t-out=\"object.reject_reason_id.name\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "<option value=\"\">None</option>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid ""
+"<select id=\"axm_rating\" name=\"rating\" class=\"form-select mb-2\">\n"
+"                                                <option value=\"5\">5, excellent</option>\n"
+"                                                <option value=\"4\">4, good</option>\n"
+"                                                <option value=\"3\">3, average</option>\n"
+"                                                <option value=\"2\">2, poor</option>\n"
+"                                                <option value=\"1\">1, very poor</option>\n"
+"                                            </select>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "<span class=\"input-group-text\">/seller/</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "<span class=\"text-muted\">/</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "<span class=\"text-muted\">Available balance</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "<span class=\"text-muted\">Available</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "<span class=\"text-muted\">Helpful?</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "<span class=\"text-muted\">Orders to process</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "<span class=\"text-muted\">Paid</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "<span class=\"text-muted\">Requested</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.product_sold_by
+msgid "<span class=\"text-muted\">Sold by</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "<span class=\"text-muted\">Total sales</span>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Customer order</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Date</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Deliver to</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "<strong>Denied: </strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "<strong>Not approved.</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Seller</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Status</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "<strong>Tracking</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "<strong>Your seller request was not approved.</strong>"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid ""
+"<strong>Your shop is waiting for approval.</strong> We will email you as "
+"soon as it is reviewed. Meanwhile, complete your"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "A file can hold at most %s rows."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "About the shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "About your shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Accept"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Accept the marketplace terms."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Accept the order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_sub_order__state__approved
+msgid "Accepted"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_needaction
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_needaction
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__active
+msgid "Active"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Add a product"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Add requested quantities to the stock without review"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_my_products
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Add your first product"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Address"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid ""
+"Alert sellers when a product reaches this quantity; each seller can have his"
+" own"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_low_stock_qty
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_low_stock_qty
+msgid ""
+"Alert the seller when the stock of a product reaches this quantity. Zero "
+"uses the global setting."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_orders
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "All"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "All orders"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "All sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "All time"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Already have an account?"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__amount
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Amount"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid ""
+"An account already exists with this email. Sign in first, then come back to "
+"this page."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__applies_to
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__applies_to
+msgid "Applies To"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Approval or rejection of products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_form
+msgid "Approve"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_auto_approve_product
+msgid "Approve Products Automatically"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_auto_approve_seller
+msgid "Approve Sellers Automatically"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_auto_approve_stock
+msgid "Approve Stock Requests Automatically"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/product_template.py:0
+msgid "Approve marketplace products before publishing them: %s"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Approve new sellers as soon as they sign up"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_payment__state__approved
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_stock_request__state__approved
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__product_template__axm_state__approved
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_partner__axm_seller_state__approved
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_search
+msgid "Approved"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:res.groups,comment:axs_marketplace.group_officer
+msgid ""
+"Approves sellers, products, stock requests and payments, and sees every "
+"seller."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Archived"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "At least"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_attachment_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_attachment_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Available"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_available
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_available
+msgid "Available Balance"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_form
+msgid "Back to Draft"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Balance"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Banner (wide image)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+msgid "Become a seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_upload_form
+msgid "Bulk Upload"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_uploads
+#: model:ir.ui.menu,name:axs_marketplace.menu_uploads
+msgid "Bulk Uploads"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:axm.reject.reason,name:axs_marketplace.reason_documents
+msgid "Business documents missing"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_reject_wizard_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Cancel"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Cancel the order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Cancel this seller order?"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_payment__state__cancel
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_sub_order__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_catalog
+msgid "Catalog"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Change the product and send it again."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Choose a file."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Choose a password of at least 8 characters."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Choose one of your products."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Choose what the file contains."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__commission_amount
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_list
+msgid "Commission"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Commission ("
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__commission_rate
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_commission
+msgid "Commission (%)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Commission and Payments"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__company_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__company_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__company_id
+msgid "Company"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Compared to the period before"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_config
+msgid "Configuration"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_reject_wizard_form
+msgid "Confirm"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Confirm the password"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_sub_orders
+msgid ""
+"Confirmed customer orders with marketplace products are split into one order"
+" per seller."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_res_partner
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Contact"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Content"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid ""
+"Create a payment request for the available balance of every seller each "
+"month"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/stock_request.py:0
+msgid "Create a warehouse first."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__created_count
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Created"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__create_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__create_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__date_order
+msgid ""
+"Creation date of draft/sent orders,\n"
+"Confirmation date of confirmed orders."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__currency_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__author_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__partner_id
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+msgid "Customer"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__order_id
+msgid "Customer Order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_reviews
+msgid "Customers review sellers from their shop page."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_list
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_list
+msgid "Date"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Days after delivery before earnings can be paid out"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Deliver to"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_sub_order__state__done
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_search
+msgid "Delivered"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__done_date
+msgid "Delivered On"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__partner_shipping_id
+msgid "Delivery Address"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_deny_note
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_deny_note
+msgid "Denial Note"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_deny_reason_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_deny_reason_id
+msgid "Denial Reason"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_partner__axm_seller_state__denied
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_search
+msgid "Denied"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Deny"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Describe the shop for customers..."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Description"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__display_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Download PDF"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_stock_request__state__draft
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__product_template__axm_state__draft
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Draft"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_earned
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_earned
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_list
+msgid "Earnings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_waiting
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_waiting
+msgid "Earnings of delivered orders still in the waiting period."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_available
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_available
+msgid "Earnings past the waiting period, minus payments requested or paid."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Email"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Email Notifications"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Enter a valid price."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Enter the name of your shop."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Enter the product name."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Enter your name and a valid email address."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__errors
+msgid "Error Details"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Errors"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_reject_reason__applies_to__all
+msgid "Everything"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_reject_wizard_form
+msgid "Explain what the seller should change..."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_facebook
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_facebook
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Facebook"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "File"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__filename
+msgid "Filename"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Files must be smaller than 30 MB."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_follower_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_follower_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_partner_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_partner_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__has_message
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__has_message
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__helpful
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__helpful_count
+msgid "Helpful"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_seller_review__state__hidden
+msgid "Hidden"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_list
+msgid "Hide"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "History"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "I accept the terms of the marketplace"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "I recommend this seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__id
+msgid "ID"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__message_needaction
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__message_needaction
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__message_has_error
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__message_has_sms_error
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__message_has_error
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__message_has_sms_error
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__message_has_error
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Image"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:axm.reject.reason,name:axs_marketplace.reason_images
+msgid "Images do not meet the guidelines"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Images must be PNG, JPEG, WebP or GIF files."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Images must be smaller than 5 MB."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_payment__state__progress
+msgid "In Progress"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "In stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "In stock:"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "In the"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "Independent shops selling on our marketplace."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:axm.reject.reason,name:axs_marketplace.reason_incomplete
+msgid "Information is incomplete"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_instagram
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_instagram
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Instagram"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:res.groups,comment:axs_marketplace.group_seller
+msgid ""
+"Internal seller: manages his own products, orders, stock requests and "
+"payments."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_config_settings__axm_seller_user_type__internal
+msgid "Internal users (backend)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_is_follower
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_is_follower
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_is_seller
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_is_seller
+msgid "Is a Seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__write_uid
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__write_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_shop_slug
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_shop_slug
+msgid "Last part of the shop address: /seller/<shop address>."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "Latest orders"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Latest seller orders"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "Line %(line)s: %(error)s"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__error_count
+msgid "Lines with Errors"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_linkedin
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_linkedin
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "LinkedIn"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Loading the dashboard..."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__location_id
+msgid "Location"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Logo"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Low Stock Alert"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_low_stock_qty
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_low_stock_qty
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_low_stock_qty
+msgid "Low Stock Alert Quantity"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_product__axm_low_stock_date
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_template__axm_low_stock_date
+msgid "Low Stock Alert Sent"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "Low stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_low_stock
+msgid "Low stock: {{ object.name }}"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:res.groups,name:axs_marketplace.group_manager
+msgid "Manager"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Mark as Delivered"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+msgid "Mark as Paid"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Mark as Shipped"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Mark as delivered"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Mark as shipped"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.module.category,name:axs_marketplace.module_category_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_root
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Marketplace"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_upload
+msgid "Marketplace Bulk Upload"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.client,name:axs_marketplace.action_dashboard
+#: model:ir.model,name:axs_marketplace.model_axm_dashboard
+msgid "Marketplace Dashboard"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.actions.act_window,name:axs_marketplace.action_products
+msgid "Marketplace Products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_reject_wizard
+msgid "Marketplace Rejection"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_reject_reason
+msgid "Marketplace Rejection Reason"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_product__axm_state
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_template__axm_state
+msgid "Marketplace Status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_stock_request
+msgid "Marketplace Stock Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_warehouse_id
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Marketplace Warehouse"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_low_stock
+msgid "Marketplace: low stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.server,name:axs_marketplace.cron_low_stock_ir_actions_server
+msgid "Marketplace: low stock alerts"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.server,name:axs_marketplace.cron_monthly_payout_ir_actions_server
+msgid "Marketplace: monthly seller payment requests"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_new_order
+msgid "Marketplace: new seller order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_seller_request
+msgid "Marketplace: new seller request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_payment_status
+msgid "Marketplace: payment status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_product_status
+msgid "Marketplace: product status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_seller_status
+msgid "Marketplace: seller status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,name:axs_marketplace.mail_stock_status
+msgid "Marketplace: stock request status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_has_error
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_has_error
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__note
+msgid "Message to the Seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_payment_min
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Minimum Payment Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_auto_payout
+msgid "Monthly Payment Requests"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__automatic
+msgid "Monthly Request"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "Monthly payment request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_my_products
+#: model:ir.ui.menu,name:axs_marketplace.menu_my_products
+msgid "My Products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__name
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Name"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_sub_order__state__new
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_partner__axm_seller_state__new
+msgid "New"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_payment__state__requested
+msgid "New Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_new_order
+msgid "New order {{ object.name }}"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+msgid "New products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "New seller orders to sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_seller_request
+msgid "New seller request: {{ object.axm_shop_name or object.name }}"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "No ("
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+msgid "No order yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_payments
+msgid "No payment yet"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "No payment yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "No product here yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "No product is running low."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_reviews
+msgid "No review yet"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "No review yet."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "No sale in this period."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "No seller found."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_sub_orders
+msgid "No seller order yet"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "No seller order yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_products
+msgid "No seller product yet"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_sellers
+msgid "No seller yet"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_stock_requests
+msgid "No stock request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid "No stock request yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "No upload yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__unhelpful_count
+msgid "Not Helpful"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__note
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__note
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid "Note"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Note (optional)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_form
+msgid "Note for the marketplace team..."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+msgid "Note..."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_needaction_counter
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_needaction_counter
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_has_error_counter
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_has_error_counter
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__message_needaction_counter
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__message_needaction_counter
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__message_has_error_counter
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__message_has_error_counter
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:res.groups,name:axs_marketplace.group_officer
+msgid "Officer"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:res.groups,comment:axs_marketplace.group_manager
+msgid ""
+"Officer rights, plus rejection reasons and the marketplace configuration."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "On sale"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.constraint,message:axs_marketplace.constraint_axm_review_vote_axm_vote_unique
+msgid "One vote per review and user."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "Only approved sellers can request payments."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "Only approved sellers can upload files."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/product_template.py:0
+msgid ""
+"Only marketplace officers can change the seller or the status of a product."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+#: code:addons/axs_marketplace/models/product_template.py:0
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: code:addons/axs_marketplace/models/stock_request.py:0
+msgid "Only marketplace officers can do this."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/sub_order.py:0
+msgid "Only marketplace officers can reopen an order."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+msgid "Only marketplace sellers and officers can open the dashboard."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/sub_order.py:0
+msgid "Only the seller of this order or a marketplace officer can do this."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Open my shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+msgid "Open your own shop and reach our customers."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid ""
+"Open your shop, add your products and we take care of the rest. Every new "
+"shop is reviewed by our team."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+msgid "Order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__date_order
+msgid "Order Date"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_mail_order
+msgid "Order Emails"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Order updated."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Ordered on"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Orders"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "Our sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_done
+msgid ""
+"Our team reviews your shop and replies by email. You can already sign in to "
+"complete your profile."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "Overview"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_commission_custom
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_commission_custom
+msgid "Own Commission"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "PNG, JPEG, WebP or GIF, 5 MB at most."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_paid
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_paid
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_payment__state__paid
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Paid"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__payment_date
+msgid "Paid On"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Paid on"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Password"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Payment"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_mail_payment
+msgid "Payment Emails"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__payment_ref
+msgid "Payment Reference"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Payment requested."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Payment requests and their progress"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_payment_status
+msgid ""
+"Payment {{ object.name }}: {{ "
+"dict(object._fields['state'].selection).get(object.state) }}"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_payments
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "Payments"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Payments to process"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__product_template__axm_state__pending
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_partner__axm_seller_state__pending
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_search
+msgid "Pending Approval"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Phone"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid ""
+"Portal sellers work from the website dashboard. Internal sellers get the "
+"Marketplace app in the backend after approval"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__res_config_settings__axm_seller_user_type__portal
+msgid "Portal users (website dashboard)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Price"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Print"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model,name:axs_marketplace.model_product_template
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Product"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_mail_product
+msgid "Product Emails"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Product archived."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:axm.reject.reason,name:axs_marketplace.reason_prohibited
+msgid "Product not allowed on the marketplace"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Product restored."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Product saved."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Product sent for approval."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_product_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_product_count
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_reject_reason__applies_to__product
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_upload__upload_type__product
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Products (CSV, or ZIP with a CSV and images)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_products
+msgid "Products added by sellers appear here for approval."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Products and Stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_my_products
+msgid ""
+"Products are reviewed by the marketplace team before they appear on the "
+"website."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "Products on sale ("
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Products to approve"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+msgid "Products, orders, stock and payments in one place."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Profile saved."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_list
+msgid "Publish"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_review_auto_publish
+msgid "Publish Reviews Automatically"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Publish customer reviews of sellers without moderation"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Publish seller products as soon as they are submitted"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Publish the review"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_seller_review__state__published
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_search
+msgid "Published"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Quantity"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:axm.reject.reason,name:axs_marketplace.reason_quantity
+msgid "Quantity not confirmed by the warehouse"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__quantity
+msgid "Quantity to Add"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__rating
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_rating
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_rating
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Rating"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__rating_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__rating_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/wizard/reject_wizard.py:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__reason_id
+msgid "Reason"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "Reason:"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__recommend
+msgid "Recommends the Seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__name
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__name
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Reference"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Refresh"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_form
+msgid "Reject"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_stock_request__state__rejected
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__product_template__axm_state__rejected
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Rejected"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__reject_note
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_product__axm_reject_note
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_template__axm_reject_note
+msgid "Rejection Note"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__reject_reason_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_product__axm_reject_reason_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_template__axm_reject_reason_id
+msgid "Rejection Reason"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_reasons
+#: model:ir.ui.menu,name:axs_marketplace.menu_reasons
+msgid "Rejection Reasons"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Reopen"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid "Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Request a payment"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid "Request stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Request the payment"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_stock_request__state__requested
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+msgid "Requested"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__request_date
+msgid "Requested On"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__res_ids
+msgid "Res"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_wizard__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__review_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__body
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_form
+msgid "Review"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_review_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_review_count
+#: model:ir.ui.menu,name:axs_marketplace.menu_reviews
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Reviews"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Reviews to moderate"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__message_has_sms_error
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__message_has_sms_error
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_sales
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_sales
+msgid "Sales"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Sample files:"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Save"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Save and send for approval"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Save the profile"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "Search"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "Search a shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "See it on the shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Sell on our marketplace"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "Sell with us"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_product__axm_seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_product_template__axm_seller_id
+#: model:ir.model.fields,field_description:axs_marketplace.field_sale_order_line__axm_seller_id
+#: model:res.groups,name:axs_marketplace.group_seller
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_kanban
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_search
+msgid "Seller"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_seller_user_type
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Seller Accounts"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_commission
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_commission
+msgid "Seller Commission (%)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__seller_amount
+msgid "Seller Earnings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_mail_seller
+msgid "Seller Emails"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.report,name:axs_marketplace.action_report_sub_order
+#: model:ir.model,name:axs_marketplace.model_axm_sub_order
+#: model:ir.model.fields,field_description:axs_marketplace.field_sale_order_line__axm_sub_order_id
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_form
+msgid "Seller Order"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_sale_order__axm_sub_order_count
+msgid "Seller Order Count"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: code:addons/axs_marketplace/models/sale_order.py:0
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.actions.act_window,name:axs_marketplace.action_sub_orders
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_order_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_order_count
+#: model:ir.model.fields,field_description:axs_marketplace.field_sale_order__axm_sub_order_ids
+#: model:ir.ui.menu,name:axs_marketplace.menu_orders
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sale_order_form
+msgid "Seller Orders"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_payment
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+msgid "Seller Payment"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: model:ir.actions.act_window,name:axs_marketplace.action_payments
+msgid "Seller Payments"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.ui.menu,name:axs_marketplace.menu_products
+msgid "Seller Products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_seller_review
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_form
+msgid "Seller Review"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model,name:axs_marketplace.model_axm_review_vote
+msgid "Seller Review Vote"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_reviews
+msgid "Seller Reviews"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_seller_since
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_seller_since
+msgid "Seller Since"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_seller_state
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_seller_state
+msgid "Seller Status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "Seller dashboard"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Seller earnings"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/dashboard.py:0
+msgid "Seller orders"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Seller orders by status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Seller requests to the marketplace, and approval or denial to sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_earned
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_earned
+msgid "Seller share of delivered orders."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.actions.act_window,name:axs_marketplace.action_sellers
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_reject_reason__applies_to__seller
+#: model:ir.ui.menu,name:axs_marketplace.menu_sellers
+#: model:website.menu,name:axs_marketplace.website_menu_sellers
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_stock_requests
+msgid ""
+"Sellers ask for stock here; approved requests add the quantity to the "
+"marketplace warehouse."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Sellers cannot request less than this amount"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_payments
+msgid ""
+"Sellers request payments of their available balance; approve and pay them "
+"here."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.actions.act_window,help:axs_marketplace.action_sellers
+msgid ""
+"Sellers sign up from the website at /seller/signup, or create one here."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Sellers to approve"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Selling since"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_form
+msgid "Send Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Send for approval"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid "Send the request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_reject_reason__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_settings
+#: model:ir.ui.menu,name:axs_marketplace.menu_settings
+msgid "Settings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid ""
+"Share of each seller sale kept by the marketplace, in percent of the untaxed"
+" amount. Sellers can have their own"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_sub_order__state__shipped
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_search
+msgid "Shipped"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/sub_order.py:0
+msgid "Shipped orders can only be cancelled by a marketplace officer."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_slug
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_slug
+msgid "Shop Address"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_banner
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_banner
+msgid "Shop Banner"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_description
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_description
+msgid "Shop Description"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_name
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_name
+msgid "Shop Name"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "Shop Profile"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_tagline
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_tagline
+msgid "Shop Tagline"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_shop_published
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_shop_published
+msgid "Shop Visible"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "Shop address"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Shop name"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_shop_published
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_shop_published
+msgid "Show the shop and profile pages of the seller on the website."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_done
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Sign in"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Social Links"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_form
+msgid "Start Processing"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__state
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__state
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__state
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__state
+msgid "State"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_payments
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_search
+msgid "Status"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "Stock"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_mail_stock
+msgid "Stock Emails"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_form
+msgid "Stock Request"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.actions.act_window,name:axs_marketplace.action_stock_requests
+#: model:ir.ui.menu,name:axs_marketplace.menu_stock_requests
+msgid "Stock Requests"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_upload__upload_type__stock
+msgid "Stock quantities"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Stock quantities (CSV)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Stock request results and low stock alerts"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Stock request sent."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_stock_status
+msgid ""
+"Stock request {{ object.name }}: {{ "
+"dict(object._fields['state'].selection).get(object.state) }}"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_reject_reason__applies_to__stock
+msgid "Stock requests"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_product_template_form
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Submit for Approval"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_form
+msgid "Tagline"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Thank you for your review."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Thank you. Your review will appear after moderation."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "The ZIP file must contain a CSV file."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "The amount is more than the available balance (%s)."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "The amount must be positive."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+msgid "The commission must be between 0 and 100%."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_stock
+msgid ""
+"The marketplace team adds the quantity to the warehouse once the goods are "
+"received."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/payment.py:0
+msgid "The minimum payment request is %s."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "The passwords do not match."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/stock_request.py:0
+msgid "The product must belong to the seller of the request."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/stock_request.py:0
+msgid "The quantity must be positive."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+msgid "The rating must be between 1 and 5."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+msgid "The shop address \"%s\" is already used by another seller."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+msgid ""
+"The shop address may only contain lowercase letters, digits and dashes."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "This ZIP file cannot be read."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "This product is on sale. Saving changes sends it back for approval."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+msgid "This review is not published."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+msgid "This seller cannot be reviewed."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "This seller has no product on sale yet."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "This shop address is already taken."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.constraint,message:axs_marketplace.constraint_res_partner_axm_shop_slug_unique
+msgid "This shop address is already used by another seller."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__title
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_form
+msgid "Title"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_stock_request_search
+msgid "To Approve"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields.selection,name:axs_marketplace.selection__axm_seller_review__state__pending
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_review_search
+msgid "To Moderate"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_search
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_search
+msgid "To Process"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Top products"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Top sellers"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__amount_total
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_payment_list
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_sub_order_list
+msgid "Total"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__tracking_ref
+msgid "Tracking Reference"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Tracking reference (optional)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Tracking:"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Unit Price"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Unit price"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/wizard/reject_wizard.py:0
+msgid "Unknown document."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__amount_untaxed
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.report_sub_order_document
+msgid "Untaxed amount"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Upload"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__upload_type
+msgid "Upload Type"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid ""
+"Upload a CSV file, or a ZIP file with a CSV file and images for products."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "Upload a file"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_upload__create_date
+msgid "Uploaded On"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_partner__axm_commission_custom
+#: model:ir.model.fields,help:axs_marketplace.field_res_users__axm_commission_custom
+msgid "Use a commission for this seller instead of the global one."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_review_vote__user_id
+msgid "User"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__product_id
+msgid "Variant"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_nav
+msgid "View my shop"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_seller_review__vote_ids
+msgid "Votes"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "Waiting"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_waiting
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_waiting
+msgid "Waiting Earnings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Waiting Period"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_config_settings__axm_payment_hold_days
+msgid "Waiting Period (days)"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Waiting for you"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "Waiting period"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Warehouse that receives the quantities of approved stock requests"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_res_config_settings__axm_warehouse_id
+msgid "Warehouse that receives the stock of approved stock requests."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_settings
+msgid "Website"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_payment__website_message_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_stock_request__website_message_ids
+#: model:ir.model.fields,field_description:axs_marketplace.field_axm_sub_order__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_product_form
+msgid "Website category"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,help:axs_marketplace.field_axm_payment__website_message_ids
+#: model:ir.model.fields,help:axs_marketplace.field_axm_stock_request__website_message_ids
+#: model:ir.model.fields,help:axs_marketplace.field_axm_sub_order__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Write a review"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+msgid "Write a title and a review."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_x
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_x
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "X"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Yes ("
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid ""
+"You are signed in as an employee. Sellers have their own account: sign out "
+"to create one, or ask an administrator to create the seller in the backend."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+msgid "You cannot review your own shop."
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/review.py:0
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "You have already reviewed this seller."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_partner__axm_youtube
+#: model:ir.model.fields,field_description:axs_marketplace.field_res_users__axm_youtube
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_profile
+msgid "YouTube"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.order_table
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_order
+msgid "Your earnings"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "Your name"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "Your review"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_done
+msgid "Your seller account is created"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/controllers/main.py:0
+msgid "Your seller account is not approved yet."
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_seller_status
+msgid ""
+"Your seller account: {{ "
+"dict(object._fields['axm_seller_state'].selection).get(object.axm_seller_state)"
+" }}"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_done
+msgid "Your shop is approved. Sign in to add your first products."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_my_home_seller
+msgid "Your shop:"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.signup_page
+msgid "and come back to this page."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "bulk upload"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "customers recommend this seller"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "give the product reference or name"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "image %s is not in the ZIP file"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "no"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-javascript
+#: code:addons/axs_marketplace/static/src/js/dashboard.js:0
+msgid "no data before"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "no product of yours named %s"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "of"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_products
+msgid "or use the"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_kanban
+msgid "orders"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "price and quantity cannot be negative"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "price and quantity must be numbers"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.sellers_page
+msgid "products"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.view_seller_kanban
+msgid "products,"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "products.csv"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "reviews)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "shop profile"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_upload
+msgid "stock.csv"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "the name is missing"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "the quantity must be a number"
+msgstr ""
+
+#. module: axs_marketplace
+#. odoo-python
+#: code:addons/axs_marketplace/models/upload.py:0
+msgid "the quantity must be positive"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "to review this seller."
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.portal_dashboard
+msgid "waiting)"
+msgstr ""
+
+#. module: axs_marketplace
+#: model_terms:ir.ui.view,arch_db:axs_marketplace.seller_page
+msgid "yes,"
+msgstr ""
+
+#. module: axs_marketplace
+#: model:mail.template,subject:axs_marketplace.mail_product_status
+msgid ""
+"{{ object.name }}: {{ "
+"dict(object._fields['axm_state'].selection).get(object.axm_state) }}"
+msgstr ""
